@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:38:26.354Z",
+  "updatedAt": "2026-12-13T16:39:46.584Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "xin-bang-huo-shao",
+      "title": "【信邦】火烧",
+      "summary": "可是我忽然很想知道，如果汉王的血也是热的，那汉王对我，究竟有没有真情？",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T16:39:44.129Z",
+      "tags": [],
+      "dynasty": "han",
+      "dynasties": [
+        "han"
+      ],
+      "chars": 3031,
+      "minutes": 8
+    },
+    {
       "slug": "zhang-mo-guo-xin",
       "title": "【张万】过心",
       "summary": "我想他太可怜，其实我们都该放弃了。",
@@ -340,20 +354,6 @@
       "chars": 1229
     },
     {
-      "slug": "xin-bang-huo-shao",
-      "title": "【信邦】火烧",
-      "summary": "",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "han",
-      "dynasties": [
-        "han"
-      ],
-      "minutes": 7,
-      "chars": 2981
-    },
-    {
       "slug": "wan-ping-ji-fo-guang",
       "title": "【婉平基】佛光",
       "summary": "",
@@ -420,8 +420,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 4293,
-      "minutes": 11
+      "minutes": 11,
+      "chars": 4293
     },
     {
       "slug": "zhang-mo-yuan-xiao",
