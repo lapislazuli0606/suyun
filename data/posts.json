@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:46:19.576Z",
+  "updatedAt": "2026-12-13T16:47:14.888Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -384,16 +384,16 @@
     {
       "slug": "jing-shen-qi-shi-ji",
       "title": "【荆神】奇石记",
-      "summary": "",
+      "summary": "“国之将亡，何人有资格来谈论此事呢！”",
       "date": "2024-07-26",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:47:11.148Z",
       "tags": [],
       "dynasty": "song",
       "dynasties": [
         "song"
       ],
-      "minutes": 14,
-      "chars": 5591
+      "chars": 5652,
+      "minutes": 14
     },
     {
       "slug": "zhang-mo-zhang-shen",
@@ -420,8 +420,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2015,
-      "minutes": 5
+      "minutes": 5,
+      "chars": 2015
     },
     {
       "slug": "hai-jia-zhang-mo-zhen-qi",
