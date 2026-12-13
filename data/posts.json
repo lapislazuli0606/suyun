@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:44:46.279Z",
+  "updatedAt": "2026-12-13T16:45:19.299Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -378,8 +378,8 @@
       "dynasties": [
         "pre-qin"
       ],
-      "chars": 1680,
-      "minutes": 4
+      "minutes": 4,
+      "chars": 1680
     },
     {
       "slug": "jing-shen-qi-shi-ji",
@@ -408,6 +408,20 @@
       ],
       "minutes": 9,
       "chars": 3713
+    },
+    {
+      "slug": "hai-jia-zhang-mo-zhen-qi",
+      "title": "【海嘉/张万/祯启】逆水行舟",
+      "summary": "其实他们早该死了！",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:45:16.691Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 4393,
+      "minutes": 11
     },
     {
       "slug": "zhang-jia-zhang-long",
@@ -507,20 +521,6 @@
       ],
       "minutes": 5,
       "chars": 1981
-    },
-    {
-      "slug": "hai-jia-zhang-mo-zhen-qi",
-      "title": "【海嘉/张万/祯启】逆水行舟",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 11,
-      "chars": 4319
     }
   ]
 }
