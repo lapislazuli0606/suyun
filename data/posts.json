@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:45:19.299Z",
+  "updatedAt": "2026-12-13T16:46:19.576Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -410,6 +410,20 @@
       "chars": 3713
     },
     {
+      "slug": "zhen-qi-zhang-mo-mo-dao",
+      "title": "【祯启/张万】磨刀",
+      "summary": "“这世上我最爱你，所以你要被人可怜。”",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:46:17.315Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 2015,
+      "minutes": 5
+    },
+    {
       "slug": "hai-jia-zhang-mo-zhen-qi",
       "title": "【海嘉/张万/祯启】逆水行舟",
       "summary": "其实他们早该死了！",
@@ -420,8 +434,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 4393,
-      "minutes": 11
+      "minutes": 11,
+      "chars": 4393
     },
     {
       "slug": "zhang-jia-zhang-long",
@@ -507,20 +521,6 @@
       ],
       "minutes": 8,
       "chars": 3400
-    },
-    {
-      "slug": "zhen-qi-zhang-mo-mo-dao",
-      "title": "【祯启/张万】磨刀",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 5,
-      "chars": 1981
     }
   ]
 }
