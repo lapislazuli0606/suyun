@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:32:40.973Z",
+  "updatedAt": "2026-12-13T16:33:17.398Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "li-gou-gui-jian",
+      "title": "【蠡勾】归剑",
+      "summary": "我再不说话，只是到现在才想明白父亲为什么说只有我最适合。",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T16:33:15.058Z",
+      "tags": [],
+      "dynasty": "pre-qin",
+      "dynasties": [
+        "pre-qin"
+      ],
+      "chars": 2317,
+      "minutes": 6
+    },
+    {
       "slug": "li-gou-yu-qi",
       "title": "【蠡勾】玉器",
       "summary": "我们所谓的霸业，无非就是隐而不发的思乡。",
@@ -238,8 +252,8 @@
       "dynasties": [
         "pre-qin"
       ],
-      "chars": 4754,
-      "minutes": 12
+      "minutes": 12,
+      "chars": 4754
     },
     {
       "slug": "li-gou-chi-niao",
@@ -254,20 +268,6 @@
       ],
       "minutes": 10,
       "chars": 4078
-    },
-    {
-      "slug": "li-gou-gui-jian",
-      "title": "【蠡勾】归剑",
-      "summary": "",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "pre-qin",
-      "dynasties": [
-        "pre-qin"
-      ],
-      "minutes": 6,
-      "chars": 2280
     },
     {
       "slug": "liang-bang-tong-dao",
