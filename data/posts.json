@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-13T16:14:02.884Z",
+  "updatedAt": "2026-12-13T16:15:27.211Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
       "title": "【忌凤/征凤/忌治】怨血",
-      "summary": "",
+      "summary": "像他这种自有记忆以来就在杀人的孩子，生死之类的，早已如洞中石火。",
       "date": "2026-12-04",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:15:24.385Z",
       "tags": [],
       "dynasty": "tang",
       "dynasties": [
         "tang"
       ],
-      "minutes": 12,
-      "chars": 4989
+      "chars": 5241,
+      "minutes": 13
     },
     {
       "slug": "xun-bei-nu-xie",
@@ -378,8 +378,8 @@
       "dynasties": [
         "pre-qin"
       ],
-      "chars": 1680,
-      "minutes": 4
+      "minutes": 4,
+      "chars": 1680
     },
     {
       "slug": "jing-shen-qi-shi-ji",
