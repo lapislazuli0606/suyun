@@ -222,6 +222,19 @@
 
   function normalizePost(post) {
     if (!post || !post.slug || !post.title) return null;
+    var primary = post.dynasty ? String(post.dynasty).trim() : "";
+    var dynasties = Array.isArray(post.dynasties)
+      ? post.dynasties
+          .map(function (item) {
+            return String(item || "").trim();
+          })
+          .filter(Boolean)
+      : [];
+    if (primary && dynasties.indexOf(primary) < 0) dynasties.unshift(primary);
+    if (!primary && dynasties.length) primary = dynasties[0];
+    dynasties = dynasties.filter(function (item, index) {
+      return dynasties.indexOf(item) === index;
+    });
     return {
       slug: String(post.slug),
       title: String(post.title),
@@ -231,7 +244,8 @@
       tags: Array.isArray(post.tags)
         ? post.tags.filter(Boolean).map(String)
         : [],
-      dynasty: post.dynasty ? String(post.dynasty) : "",
+      dynasty: primary,
+      dynasties: dynasties,
       minutes: Number(post.minutes) > 0 ? Number(post.minutes) : 0,
       chars: Number(post.chars) > 0 ? Number(post.chars) : 0,
     };

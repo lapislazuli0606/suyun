@@ -125,6 +125,9 @@
             <span id="connLabel">正在验证…</span>
           </p>
           <div class="desk-bar-actions">
+            <button class="btn btn-small btn-ghost" type="button" id="statsJumpBtn">
+              数据
+            </button>
             <button class="btn btn-small btn-ghost" type="button" id="refreshBtn">
               刷新
             </button>
@@ -176,21 +179,25 @@
               />
             </label>
 
-            <div class="field-row">
-              <label class="field">
-                <span>朝代</span>
-                <select id="dynastyInput" name="dynasty"></select>
-              </label>
-              <label class="field">
-                <span>标签 <small>用逗号分隔</small></span>
-                <input
-                  id="tagsInput"
-                  name="tags"
-                  autocomplete="off"
-                  placeholder="同人, 正剧"
-                />
-              </label>
+            <div class="field">
+              <span>朝代 <small>可多选；不选归入「未分卷」</small></span>
+              <div
+                class="dynasty-picker"
+                id="dynastyPicker"
+                role="group"
+                aria-label="朝代，可多选"
+              ></div>
             </div>
+
+            <label class="field">
+              <span>标签 <small>用逗号分隔</small></span>
+              <input
+                id="tagsInput"
+                name="tags"
+                autocomplete="off"
+                placeholder="同人, 正剧"
+              />
+            </label>
 
             <label class="field">
               <span>正文 <small>Markdown</small></span>
@@ -242,6 +249,24 @@
             accept="image/png,image/jpeg,image/webp,image/gif"
             hidden
           />
+        </section>
+
+        <section class="panel stats-panel" id="statsPanel">
+          <div class="panel-head">
+            <h2 class="panel-title">写作统计</h2>
+            <p class="editor-mode" id="statsMeta">连接后显示</p>
+          </div>
+          <div class="stats-grid" id="statsCards"></div>
+          <div class="stats-columns">
+            <div class="stats-block">
+              <h3 class="stats-subtitle">按朝代</h3>
+              <div class="stats-bars" id="statsDynasties"></div>
+            </div>
+            <div class="stats-block">
+              <h3 class="stats-subtitle">按年份</h3>
+              <div class="stats-bars" id="statsYears"></div>
+            </div>
+          </div>
         </section>
 
         <section class="panel">

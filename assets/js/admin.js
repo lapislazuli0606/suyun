@@ -206,8 +206,10 @@
     list.innerHTML = posts
       .map(function (post) {
         var meta = [];
-        var dynasty = dynastyNameById(post.dynasty);
-        if (dynasty) meta.push(dynasty);
+        var dynastyNames = (post.dynasties || (post.dynasty ? [post.dynasty] : []))
+          .map(dynastyNameById)
+          .filter(Boolean);
+        if (dynastyNames.length) meta.push(dynastyNames.join(" / "));
         if (post.date) meta.push(Suyun.formatDateShort(post.date));
         if (post.tags.length) meta.push(post.tags.join(" / "));
         if (post.minutes) meta.push("约 " + post.minutes + " 分钟");
@@ -245,6 +247,7 @@
       posts = normalizeList(result.data);
       renderAdminList();
       renderDynastyAdmin();
+      renderStats();
       return posts;
     } catch (err) {
       var message = friendlyError(err);
@@ -252,6 +255,192 @@
       msg(message, true);
       return null;
     }
+  }
+
+  /* ---------- 写作统计 ---------- */
+
+  function statNumber(value) {
+    return Number(value || 0).toLocaleString("zh-CN");
+  }
+
+  function statDuration(minutes) {
+    var total = Math.max(0, Math.round(Number(minutes) || 0));
+    var hours = Math.floor(total / 60);
+    var mins = total % 60;
+    if (hours && mins) return hours + " 小时 " + mins + " 分钟";
+    if (hours) return hours + " 小时";
+    return mins + " 分钟";
+  }
+
+  function statCard(label, value, sub) {
+    return (
+      '<div class="stat-card">' +
+      '<span class="stat-label">' +
+      Suyun.escapeHtml(label) +
+      "</span>" +
+      '<strong class="stat-value">' +
+      value +
+      "</strong>" +
+      (sub ? '<span class="stat-sub">' + Suyun.escapeHtml(sub) + "</span>" : "") +
+      "</div>"
+    );
+  }
+
+  function statsBar(name, count, chars, maxChars, unit) {
+    var width = maxChars > 0 ? Math.max(4, Math.round((chars / maxChars) * 100)) : 0;
+    return (
+      '<div class="stats-bar-row">' +
+      '<span class="stats-bar-name" title="' +
+      Suyun.escapeAttr(name) +
+      '">' +
+      Suyun.escapeHtml(name) +
+      "</span>" +
+      '<span class="stats-bar-track"><span class="stats-bar-fill" style="width:' +
+      width +
+      '%"></span></span>' +
+      '<span class="stats-bar-value">' +
+      statNumber(count) +
+      " " +
+      unit +
+      " · " +
+      statNumber(chars) +
+      " 字</span>" +
+      "</div>"
+    );
+  }
+
+  function renderStats() {
+    var cards = el("statsCards");
+    var meta = el("statsMeta");
+    var dynBox = el("statsDynasties");
+    var yearBox = el("statsYears");
+    if (!cards || !meta || !dynBox || !yearBox) return;
+
+    if (!posts.length) {
+      cards.innerHTML = "";
+      dynBox.innerHTML =
+        '<p class="stats-empty">还没有文章数据。连接并发布后，这里会显示统计。</p>';
+      yearBox.innerHTML = "";
+      meta.textContent = "尚无数据";
+      return;
+    }
+
+    var totalChars = 0;
+    var totalMinutes = 0;
+    var byDynasty = {};
+    var byYear = {};
+
+    posts.forEach(function (post) {
+      var chars = Number(post.chars) || 0;
+      var minutes = Number(post.minutes) || Math.max(1, Math.round(chars / 400));
+      totalChars += chars;
+      totalMinutes += minutes;
+
+      var ids =
+        Array.isArray(post.dynasties) && post.dynasties.length
+          ? post.dynasties
+          : post.dynasty
+            ? [post.dynasty]
+            : [];
+      ids = ids.filter(function (id, index) {
+        return id && ids.indexOf(id) === index;
+      });
+      if (!ids.length) {
+        if (!byDynasty.__none) byDynasty.__none = { count: 0, chars: 0 };
+        byDynasty.__none.count += 1;
+        byDynasty.__none.chars += chars;
+      } else {
+        ids.forEach(function (id) {
+          if (!byDynasty[id]) byDynasty[id] = { count: 0, chars: 0 };
+          byDynasty[id].count += 1;
+          byDynasty[id].chars += chars;
+        });
+      }
+
+      var year = String(post.date || post.updated || "").slice(0, 4);
+      if (!/^\d{4}$/.test(year)) year = "未记年";
+      if (!byYear[year]) byYear[year] = { count: 0, chars: 0 };
+      byYear[year].count += 1;
+      byYear[year].chars += chars;
+    });
+
+    cards.innerHTML =
+      statCard("总篇数", statNumber(posts.length), "篇") +
+      statCard("总字数", statNumber(totalChars), "字") +
+      statCard("总阅读时长", statDuration(totalMinutes), "按每 400 字约 1 分钟") +
+      statCard(
+        "平均每篇",
+        statNumber(Math.round(totalChars / posts.length)),
+        "字"
+      );
+
+    meta.textContent =
+      "共 " +
+      statNumber(posts.length) +
+      " 篇 · " +
+      statNumber(totalChars) +
+      " 字";
+
+    var dynastyRows = [];
+    dynasties.forEach(function (item) {
+      var entry = byDynasty[item.id];
+      if (!entry) return;
+      dynastyRows.push({
+        name: item.name,
+        count: entry.count,
+        chars: entry.chars,
+      });
+    });
+    if (byDynasty.__none) {
+      dynastyRows.push({
+        name: "未分卷",
+        count: byDynasty.__none.count,
+        chars: byDynasty.__none.chars,
+      });
+    }
+
+    if (!dynastyRows.length) {
+      dynBox.innerHTML = '<p class="stats-empty">还没有分区数据。</p>';
+    } else {
+      var maxDynastyChars = Math.max.apply(
+        null,
+        dynastyRows.map(function (row) {
+          return row.chars;
+        })
+      );
+      dynBox.innerHTML = dynastyRows
+        .map(function (row) {
+          return statsBar(row.name, row.count, row.chars, maxDynastyChars, "篇");
+        })
+        .join("");
+    }
+
+    var yearRows = Object.keys(byYear)
+      .sort()
+      .reverse()
+      .map(function (year) {
+        return {
+          name: year,
+          count: byYear[year].count,
+          chars: byYear[year].chars,
+        };
+      });
+    if (!yearRows.length) {
+      yearBox.innerHTML = '<p class="stats-empty">还没有年份数据。</p>';
+    } else {
+      var maxYearChars = Math.max.apply(
+        null,
+        yearRows.map(function (row) {
+          return row.chars;
+        })
+      );
+      yearBox.innerHTML = yearRows
+        .map(function (row) {
+          return statsBar(row.name, row.count, row.chars, maxYearChars, "篇");
+        })
+        .join("");
+    }
+
   }
 
   /* ---------- 朝代分区 ---------- */
@@ -269,7 +458,8 @@
   function countPostsForDynasty(id) {
     var count = 0;
     posts.forEach(function (post) {
-      if (post.dynasty === id) count += 1;
+      var ids = post.dynasties || (post.dynasty ? [post.dynasty] : []);
+      if (ids.indexOf(id) >= 0) count += 1;
     });
     return count;
   }
@@ -284,24 +474,47 @@
     if (save) save.disabled = !dynastyDirty;
   }
 
-  function populateDynastySelect(selected) {
-    var select = el("dynastyInput");
-    if (!select) return;
-    var value = selected === undefined ? select.value : selected;
-    var exists = false;
-    var options = ['<option value="">未分卷</option>'];
-    dynastyDraft.forEach(function (item) {
-      if (item.id === value) exists = true;
-      options.push(
-        '<option value="' +
+  function selectedDynasties() {
+    var picker = el("dynastyPicker");
+    if (!picker) return [];
+    return Array.prototype.slice
+      .call(picker.querySelectorAll('input[type="checkbox"]:checked'))
+      .map(function (input) {
+        return input.value;
+      });
+  }
+
+  function populateDynastyPicker(selected) {
+    var picker = el("dynastyPicker");
+    if (!picker) return;
+    var values;
+    if (selected === undefined) values = selectedDynasties();
+    else if (Array.isArray(selected)) values = selected.slice();
+    else values = selected ? [String(selected)] : [];
+    values = values.filter(Boolean);
+
+    if (!dynastyDraft.length) {
+      picker.innerHTML =
+        '<span class="dynasty-picker-empty">还没有朝代分区</span>';
+      return;
+    }
+
+    picker.innerHTML = dynastyDraft
+      .map(function (item) {
+        var checked = values.indexOf(item.id) >= 0;
+        return (
+          '<label class="dynasty-check">' +
+          '<input type="checkbox" value="' +
           Suyun.escapeAttr(item.id) +
-          '">' +
+          '"' +
+          (checked ? " checked" : "") +
+          " />" +
+          "<span>" +
           Suyun.escapeHtml(item.name || "未命名") +
-          "</option>"
-      );
-    });
-    select.innerHTML = options.join("");
-    select.value = exists ? value : "";
+          "</span></label>"
+        );
+      })
+      .join("");
   }
 
   function renderDynastyAdmin() {
@@ -365,8 +578,9 @@
       dynastySha = result.sha;
       dynastyDirty = false;
       renderDynastyAdmin();
-      populateDynastySelect();
+      populateDynastyPicker();
       renderAdminList();
+      renderStats();
     } catch (err) {
       var message = friendlyError(err);
       el("dynastyMsg").textContent = "朝代分区读取失败：" + message;
@@ -402,7 +616,7 @@
     input.value = "";
     markDynastyDirty();
     renderDynastyAdmin();
-    populateDynastySelect();
+    populateDynastyPicker();
     var rows = el("dynastyAdminList").querySelectorAll("[data-dynasty-name]");
     if (rows.length) rows[rows.length - 1].focus();
   }
@@ -416,7 +630,7 @@
     dynastyDraft[target] = item;
     markDynastyDirty();
     renderDynastyAdmin();
-    populateDynastySelect();
+    populateDynastyPicker();
   }
 
   async function deleteDynasty(index) {
@@ -431,7 +645,7 @@
           item.name +
           "」下还有 " +
           used +
-          " 篇文章，删除后它们会归入「未分卷」，文章本身不会删除。"
+          " 篇文章会从该分区移出；若文章没有其他分区，会归入「未分卷」。文章本身不会删除。"
         : "删除「" + item.name + "」这个分区？文章不受影响。",
       okText: "删除",
       danger: true,
@@ -440,7 +654,7 @@
     dynastyDraft.splice(index, 1);
     markDynastyDirty();
     renderDynastyAdmin();
-    populateDynastySelect();
+    populateDynastyPicker();
   }
 
   async function saveDynasties() {
@@ -469,16 +683,17 @@
     });
     var removedCount = posts.filter(function (post) {
       return removed.some(function (item) {
-        return item.id === post.dynasty;
+        var ids = post.dynasties || (post.dynasty ? [post.dynasty] : []);
+        return ids.indexOf(item.id) >= 0;
       });
     }).length;
     if (removedCount > 0) {
       var ok = await confirmDialog({
-        title: "有文章会归入未分卷",
+        title: "有文章会移出分区",
         text:
           "被删除的分区下还有 " +
           removedCount +
-          " 篇文章，保存后它们会显示在「未分卷」里。文章不会丢失。",
+          " 篇文章会移出分区；若没有其他分区，会显示在「未分卷」里。文章不会丢失。",
         okText: "继续保存",
       });
       if (!ok) return;
@@ -502,8 +717,9 @@
       dynastyOriginal = cloneDynasties(dynastyDraft);
       dynastyDirty = false;
       renderDynastyAdmin();
-      populateDynastySelect();
+      populateDynastyPicker();
       renderAdminList();
+      renderStats();
       Suyun.toast("朝代分区已保存");
       el("dynastyMsg").textContent = "已保存。";
     } catch (err) {
@@ -531,7 +747,6 @@
       "tagsInput",
       "contentInput",
       "previewToggle",
-      "dynastyInput",
       "newDynastyInput",
       "addDynastyBtn",
     ].forEach(function (id) {
@@ -619,7 +834,7 @@
     el("titleInput").value = "";
     el("summaryInput").value = "";
     el("tagsInput").value = "";
-    populateDynastySelect("");
+    populateDynastyPicker([]);
     el("contentInput").value = "";
     el("previewPane").innerHTML = "";
     updateCounts();
@@ -680,7 +895,7 @@
       title: title,
       summary: el("summaryInput").value,
       tags: el("tagsInput").value,
-      dynasty: el("dynastyInput").value,
+      dynasties: selectedDynasties(),
       content: content,
       slug: editingSlug,
       savedAt: new Date().toISOString(),
@@ -717,7 +932,9 @@
     el("titleInput").value = draft.title || "";
     el("summaryInput").value = draft.summary || "";
     el("tagsInput").value = draft.tags || "";
-    populateDynastySelect(draft.dynasty || "");
+    populateDynastyPicker(
+      draft.dynasties || (draft.dynasty ? [draft.dynasty] : [])
+    );
     el("contentInput").value = draft.content || "";
     editingSlug = draft.slug || null;
     if (editingSlug) {
@@ -852,7 +1069,8 @@
     var content = el("contentInput").value.trim();
     var summary = str(el("summaryInput").value);
     var tags = parseTags(el("tagsInput").value);
-    var dynasty = el("dynastyInput").value || "";
+    var dynastyList = selectedDynasties();
+    var dynasty = dynastyList[0] || "";
 
     if (!title) {
       msg("请先写下题名。", true);
@@ -864,8 +1082,12 @@
       el("contentInput").focus();
       return;
     }
-    if (dynasty && !dynastyNameById(dynasty)) {
-      msg("这个朝代还没有保存，请先在「朝代分区」里点「保存分区」。", true);
+    if (
+      dynastyList.some(function (id) {
+        return !dynastyNameById(id);
+      })
+    ) {
+      msg("有朝代还没有保存，请先在「朝代分区」里点「保存分区」。", true);
       return;
     }
 
@@ -887,6 +1109,7 @@
         updated: new Date().toISOString(),
         tags: tags,
         dynasty: dynasty,
+        dynasties: dynastyList,
         chars: plain.length,
         minutes: Math.max(1, Math.round(plain.length / 400)),
       };
@@ -970,7 +1193,9 @@
       el("titleInput").value = meta.title;
       el("summaryInput").value = meta.summary || "";
       el("tagsInput").value = meta.tags.join(", ");
-      populateDynastySelect(meta.dynasty || "");
+      populateDynastyPicker(
+        meta.dynasties || (meta.dynasty ? [meta.dynasty] : [])
+      );
       el("contentInput").value = text.replace(/\n+$/, "");
       setPublishMode("edit", meta);
       dirty = false;
@@ -1197,6 +1422,7 @@
     dynastyDirty = false;
     el("adminList").innerHTML = "";
     el("dynastyAdminList").innerHTML = "";
+    renderStats();
     showLock("已断开连接。");
     Suyun.toast("已断开连接");
   }
@@ -1299,7 +1525,7 @@
       if (file) handleImage(file);
     });
 
-      el("refreshBtn").addEventListener("click", async function () {
+    el("refreshBtn").addEventListener("click", async function () {
         if (busy) return;
         setBusy(true, "正在刷新目录…");
         try {
@@ -1309,6 +1535,10 @@
         } finally {
           setBusy(false);
         }
+    });
+
+    el("statsJumpBtn").addEventListener("click", function () {
+      el("statsPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     el("disconnectBtn").addEventListener("click", disconnect);
@@ -1432,7 +1662,7 @@
   async function init() {
     bind();
     Suyun.setPageTitle("提笔");
-    populateDynastySelect("");
+    populateDynastyPicker([]);
     initCommentsKey();
     updateCounts();
     updatePostCount();

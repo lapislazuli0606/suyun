@@ -134,14 +134,29 @@
     update();
   }
 
-  function renderHead(meta, minutes, dynasty) {
-    if (dynasty) {
-      el("postKicker").innerHTML =
+  function renderHead(meta, minutes, dynasties) {
+    var ids =
+      Array.isArray(meta.dynasties) && meta.dynasties.length
+        ? meta.dynasties
+        : meta.dynasty
+          ? [meta.dynasty]
+          : [];
+    var links = [];
+    ids.forEach(function (id) {
+      var name = Suyun.dynastyName(id, dynasties);
+      if (!name) return;
+      links.push(
         '<a href="index.html?d=' +
-        encodeURIComponent(meta.dynasty) +
-        '">' +
-        Suyun.escapeHtml(dynasty) +
-        "</a>";
+          encodeURIComponent(id) +
+          '">' +
+          Suyun.escapeHtml(name) +
+          "</a>"
+      );
+    });
+    if (links.length) {
+      el("postKicker").innerHTML = links.join(
+        '<span class="kicker-sep"> · </span>'
+      );
     } else {
       el("postKicker").textContent = meta.tags[0] || "文章";
     }
@@ -198,8 +213,7 @@
       state.meta = meta;
 
       var minutes = meta.minutes || 1;
-      var dynasty = Suyun.dynastyName(meta.dynasty, dynasties);
-      renderHead(meta, minutes, dynasty);
+      renderHead(meta, minutes, dynasties);
 
       loadBody(meta)
         .then(function (markdown) {

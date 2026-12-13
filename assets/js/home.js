@@ -39,6 +39,9 @@
           "</span>"
       );
     }
+    if (post.dynasties && post.dynasties.length > 1) {
+      parts.push('<span class="post-cross">跨朝代</span>');
+    }
     return parts.join('<span class="sep">·</span>');
   }
 
@@ -77,15 +80,32 @@
     return "";
   }
 
+  function postDynasties(post) {
+    var source = Array.isArray(post.dynasties) && post.dynasties.length
+      ? post.dynasties
+      : post.dynasty
+        ? [post.dynasty]
+        : [];
+    var out = [];
+    source.forEach(function (id) {
+      if (validDynasty(id) && out.indexOf(id) < 0) out.push(id);
+    });
+    return out;
+  }
+
   function countsByDynasty() {
     var counts = { __all: state.posts.length, __none: 0 };
     state.dynasties.forEach(function (item) {
       counts[item.id] = 0;
     });
     state.posts.forEach(function (post) {
-      var id = validDynasty(post.dynasty);
-      if (id) counts[id] += 1;
-      else counts.__none += 1;
+      var ids = postDynasties(post);
+      if (!ids.length) counts.__none += 1;
+      else {
+        ids.forEach(function (id) {
+          counts[id] += 1;
+        });
+      }
     });
     return counts;
   }
@@ -147,9 +167,14 @@
     });
     var none = { id: "__none", name: "未分卷", posts: [] };
     state.posts.forEach(function (post) {
-      var id = validDynasty(post.dynasty);
-      var group = id ? map[id] : none;
-      group.posts.push(post);
+      var ids = postDynasties(post);
+      if (!ids.length) {
+        none.posts.push(post);
+      } else {
+        ids.forEach(function (id) {
+          map[id].posts.push(post);
+        });
+      }
     });
     if (none.posts.length) out.push(none);
     return out;
