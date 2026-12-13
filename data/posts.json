@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:23:46.942Z",
+  "updatedAt": "2026-12-13T16:24:22.044Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -111,23 +111,23 @@
         "song",
         "ming"
       ],
-      "chars": 3739,
-      "minutes": 9
+      "minutes": 9,
+      "chars": 3739
     },
     {
       "slug": "xin-bang-liang-bang",
       "title": "【信邦/良邦/亮玄】金翅擘海",
-      "summary": "",
+      "summary": "说到底，他只是想要更多。",
       "date": "2026-09-13",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:24:19.032Z",
       "tags": [],
       "dynasty": "han",
       "dynasties": [
         "han",
         "three-kingdoms"
       ],
-      "minutes": 7,
-      "chars": 2856
+      "chars": 3023,
+      "minutes": 8
     },
     {
       "slug": "zhang-mo-cai-feng",
