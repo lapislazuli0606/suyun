@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:39:46.584Z",
+  "updatedAt": "2026-12-13T16:40:53.513Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -238,8 +238,8 @@
       "dynasties": [
         "han"
       ],
-      "chars": 3031,
-      "minutes": 8
+      "minutes": 8,
+      "chars": 3031
     },
     {
       "slug": "zhang-mo-guo-xin",
@@ -410,6 +410,20 @@
       "chars": 3713
     },
     {
+      "slug": "zhang-mo-tiao-tiao",
+      "title": "【张万】迢迢",
+      "summary": "张居正放弃沟通了。",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:40:50.856Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 2569,
+      "minutes": 6
+    },
+    {
       "slug": "zhang-mo-rou-zhi-lian",
       "title": "【张万】肉之恋",
       "summary": "万历低着头，觉出一种酸胀的快感来。",
@@ -507,20 +521,6 @@
       ],
       "minutes": 7,
       "chars": 2838
-    },
-    {
-      "slug": "zhang-mo-tiao-tiao",
-      "title": "【张万】迢迢",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 6,
-      "chars": 2550
     }
   ]
 }
