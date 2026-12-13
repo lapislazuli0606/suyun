@@ -1,12 +1,12 @@
 {
-  "name": "素笺",
-  "short_name": "素笺",
-  "description": "一册素雅宋韵的个人文集。纸短情长，见字如面。",
+  "name": "春水集",
+  "short_name": "春水集",
+  "description": "一册素雅宋韵的个人文集。情知木石无云补。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f0e3",
-  "theme_color": "#f6f0e3",
+  "background_color": "#e9efdc",
+  "theme_color": "#e9efdc",
   "icons": [
     {
       "src": "assets/icon-192.png",

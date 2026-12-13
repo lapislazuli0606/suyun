@@ -1,16 +1,16 @@
 /* ============================================================
-   素笺 · 公共脚本
+   春水 · 公共脚本
    主题、站点信息、日期、文章目录读取、提示与回到顶部
    ============================================================ */
 (function () {
   "use strict";
 
   var DEFAULTS = {
-    siteName: "素笺",
-    tagline: "一纸清欢 · 半窗明月",
-    author: "素笺主人",
+    siteName: "春水集",
+    tagline: "只有相思无尽处",
+    author: "临溪主人",
     intro: "",
-    motto: "纸短情长 · 见字如面",
+    motto: "情知木石无云补",
     dataPath: "data/posts.json",
     postsPath: "posts/",
     repo: { owner: "", name: "", branch: "main", dir: "" },
@@ -181,7 +181,7 @@
       btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#181715" : "#f6f0e3");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#111a14" : "#e9efdc");
     if (persist) storeSet(THEME_KEY, theme);
   }
 
@@ -346,7 +346,7 @@
     }
 
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", currentTheme() === "dark" ? "#181715" : "#f6f0e3");
+    if (meta) meta.setAttribute("content", currentTheme() === "dark" ? "#111a14" : "#e9efdc");
 
     initToTop();
   }
