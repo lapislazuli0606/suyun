@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:26:35.061Z",
+  "updatedAt": "2026-12-13T16:27:16.855Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -144,6 +144,20 @@
       "chars": 3647
     },
     {
+      "slug": "he-zhao-shui-jie",
+      "title": "【和照】水结",
+      "summary": "他这时终于舍得离开。",
+      "date": "2024-11-07",
+      "updated": "2026-12-13T16:27:14.102Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 1933,
+      "minutes": 5
+    },
+    {
       "slug": "zhang-mo-chen-feng-lu",
       "title": "【张万】尘封路",
       "summary": "申时行简直不敢相信自己听到了什么，真是疯言疯语，但直觉告诉他此话句句属实。",
@@ -154,22 +168,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2529,
-      "minutes": 6
-    },
-    {
-      "slug": "he-zhao-shui-jie",
-      "title": "【和照】水结",
-      "summary": "",
-      "date": "2024-11-07",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 5,
-      "chars": 1864
+      "minutes": 6,
+      "chars": 2529
     },
     {
       "slug": "zhen-qi-chou-dao-duan",
