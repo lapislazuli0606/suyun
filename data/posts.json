@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:49:29.029Z",
+  "updatedAt": "2026-12-13T16:51:11.518Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "zhang-mo-2008nian-you-yu",
+      "title": "【张万】2008年忧郁",
+      "summary": "而这把杀人利器却还如从前见过的那般，带着浓郁的古典气息，好似要剖开四百年的迷雾，回到它该去的地方。",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T16:51:08.610Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 1317,
+      "minutes": 3
+    },
+    {
       "slug": "xin-bang-huo-shao",
       "title": "【信邦】火烧",
       "summary": "可是我忽然很想知道，如果汉王的血也是热的，那汉王对我，究竟有没有真情？",
@@ -340,20 +354,6 @@
       "chars": 4078
     },
     {
-      "slug": "zhang-mo-2008nian-you-yu",
-      "title": "【张万】2008年忧郁",
-      "summary": "",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 3,
-      "chars": 1229
-    },
-    {
       "slug": "wan-ping-ji-fo-guang",
       "title": "【婉平基】佛光",
       "summary": "你真傻，女人为了活下去，是可以不择手段的。",
@@ -406,8 +406,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 3802,
-      "minutes": 10
+      "minutes": 10,
+      "chars": 3802
     },
     {
       "slug": "jing-shen-zhang-mo",
