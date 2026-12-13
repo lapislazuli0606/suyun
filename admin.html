@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>提笔 · 素笺</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f0e3" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("suyun.theme");
+          if (!t) {
+            t =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="admin">
+    <header class="masthead">
+      <a class="masthead-id" href="index.html" aria-label="回到卷首">
+        <span class="seal" data-site-seal aria-hidden="true">素笺</span>
+        <span class="masthead-text">
+          <span class="site-title" data-site-name>素笺</span>
+          <span class="site-tagline" data-site-tagline
+            >一纸清欢 · 半窗明月</span
+          >
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="站点导航">
+        <a class="nav-link" href="index.html">卷首</a>
+        <a class="nav-link" href="admin.html" aria-current="page">提笔</a>
+        <button class="theme-toggle" type="button" aria-label="切换夜间阅读">
+          夜
+        </button>
+      </nav>
+    </header>
+    <div class="rule-double" role="presentation"></div>
+
+    <main class="admin">
+      <section class="admin-intro">
+        <p class="eyebrow"><span class="eyebrow-mark"></span>书房</p>
+        <h1 class="admin-title">提笔</h1>
+        <p class="admin-note">
+          此处不设注册。以 GitHub 令牌为钥匙——只有持钥之人能在此落笔，
+          其余访客只可展卷阅读。文章会直接写入仓库，稍候便见于卷中。
+        </p>
+      </section>
+
+      <!-- 未连接：填写仓库与令牌 -->
+      <section class="panel lock-panel" id="lockPanel" hidden>
+        <div class="panel-head">
+          <h2 class="panel-title">连接书房</h2>
+          <p class="editor-mode">首次使用</p>
+        </div>
+        <p class="panel-note">
+          令牌只保存在你这台设备的浏览器里，不会写进网站，也不会上传他处。
+          建议创建一枚<strong>仅限本仓库、仅 Contents 读写</strong>的细粒度令牌，
+          并设置三个月有效期。
+        </p>
+        <form class="form" id="connectForm">
+          <div class="field-row">
+            <label class="field">
+              <span>GitHub 用户名</span>
+              <input name="owner" autocomplete="username" spellcheck="false" placeholder="your-name" required />
+            </label>
+            <label class="field">
+              <span>仓库名</span>
+              <input name="repo" autocomplete="off" spellcheck="false" placeholder="my-site" required />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span>分支</span>
+              <input name="branch" autocomplete="off" spellcheck="false" placeholder="main" value="main" required />
+            </label>
+            <label class="field">
+              <span>站点目录 <small>仓库根目录请留空</small></span>
+              <input name="dir" autocomplete="off" spellcheck="false" placeholder="如 docs" />
+            </label>
+          </div>
+          <label class="field">
+            <span>访问令牌 <small>Fine-grained token · Contents 读写</small></span>
+            <input
+              name="token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="github_pat_…"
+              required
+            />
+          </label>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">验证并连接</button>
+            <a
+              class="link-quiet"
+              href="https://github.com/settings/personal-access-tokens/new"
+              target="_blank"
+              rel="noopener"
+              >如何创建令牌 ↗</a
+            >
+          </div>
+          <p class="form-msg" id="connectMsg" role="status"></p>
+        </form>
+      </section>
+
+      <!-- 已连接：写作台 -->
+      <div id="desk" hidden>
+        <div class="desk-bar">
+          <p class="desk-status">
+            <span class="dot-live" id="connDot" data-state="pending"></span>
+            <span id="connLabel">正在验证…</span>
+          </p>
+          <div class="desk-bar-actions">
+            <button class="btn btn-small btn-ghost" type="button" id="refreshBtn">
+              刷新
+            </button>
+            <button class="btn btn-small btn-ghost" type="button" id="disconnectBtn">
+              断开
+            </button>
+          </div>
+        </div>
+
+        <div class="draft-banner" id="draftBanner" hidden>
+          <span id="draftText">发现保存在本机的草稿</span>
+          <div class="draft-actions">
+            <button class="btn btn-small" type="button" id="restoreDraftBtn">
+              继续写
+            </button>
+            <button class="btn btn-small btn-ghost" type="button" id="discardDraftBtn">
+              舍弃
+            </button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title" id="editorTitle">落笔</h2>
+            <p class="editor-mode" id="editorMode">新文章</p>
+          </div>
+
+          <form class="form" id="editorForm">
+            <label class="field">
+              <span>题名</span>
+              <input
+                id="titleInput"
+                name="title"
+                maxlength="120"
+                autocomplete="off"
+                placeholder="给这篇文章起个名字"
+                required
+              />
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>摘要 <small>留空则自动摘取</small></span>
+                <input
+                  id="summaryInput"
+                  name="summary"
+                  maxlength="200"
+                  autocomplete="off"
+                  placeholder="一两句，写在目录里"
+                />
+              </label>
+              <label class="field">
+                <span>标签 <small>用逗号分隔</small></span>
+                <input
+                  id="tagsInput"
+                  name="tags"
+                  autocomplete="off"
+                  placeholder="随笔, 读书"
+                />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>正文 <small>Markdown</small></span>
+              <textarea
+                id="contentInput"
+                name="content"
+                spellcheck="false"
+                placeholder="在此落笔……"
+                required
+              ></textarea>
+            </label>
+
+            <div class="editor-tools">
+              <span id="charCount">0 字</span>
+              <span class="tools-sep">/</span>
+              <span>## 小标题 · **粗体** · &gt; 引文 · - 列表 · 图片按钮可插图</span>
+              <button class="btn btn-small btn-ghost" type="button" id="imageBtn">
+                插图
+              </button>
+              <button
+                class="btn btn-small btn-ghost"
+                type="button"
+                id="previewToggle"
+                aria-pressed="false"
+              >
+                预览
+              </button>
+            </div>
+
+            <div class="preview article-body" id="previewPane" hidden></div>
+
+            <div class="editor-actions">
+              <button class="btn btn-primary" type="submit" id="publishBtn">
+                发布
+              </button>
+              <button class="btn btn-ghost" type="button" id="draftBtn">
+                存草稿
+              </button>
+              <button class="btn btn-ghost" type="button" id="resetBtn">
+                清空
+              </button>
+              <span class="editor-msg" id="editorMsg" role="status"></span>
+            </div>
+          </form>
+
+          <input
+            type="file"
+            id="imageInput"
+            accept="image/png,image/jpeg,image/webp,image/gif"
+            hidden
+          />
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">卷中文章</h2>
+            <p class="editor-mode" id="postCount"></p>
+          </div>
+          <ul class="admin-list" id="adminList"></ul>
+        </section>
+
+        <details class="panel settings-panel" id="settingsPanel">
+          <summary>连接设置与说明</summary>
+          <div class="settings-body">
+            <p class="settings-note">
+              令牌保存在本机浏览器（localStorage）。换设备或清理浏览器数据后，
+              需重新填写。请勿在公共电脑上保存令牌；如怀疑泄露，可到 GitHub
+              撤销后重新生成。
+            </p>
+            <form class="form" id="settingsForm">
+              <div class="field-row">
+                <label class="field">
+                  <span>用户名</span>
+                  <input id="setOwner" name="owner" autocomplete="username" spellcheck="false" required />
+                </label>
+                <label class="field">
+                  <span>仓库名</span>
+                  <input id="setRepo" name="repo" autocomplete="off" spellcheck="false" required />
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>分支</span>
+                  <input id="setBranch" name="branch" autocomplete="off" spellcheck="false" required />
+                </label>
+                <label class="field">
+                  <span>站点目录</span>
+                  <input id="setDir" name="dir" autocomplete="off" spellcheck="false" />
+                </label>
+              </div>
+              <label class="field">
+                <span>更换令牌 <small>不填则沿用已保存的令牌</small></span>
+                <input
+                  id="setToken"
+                  name="token"
+                  type="password"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="已保存，如需更换请填入新令牌"
+                />
+              </label>
+              <div class="form-actions">
+                <button class="btn" type="submit">保存设置</button>
+                <a
+                  class="link-quiet"
+                  href="https://github.com/settings/personal-access-tokens"
+                  target="_blank"
+                  rel="noopener"
+                  >管理令牌 ↗</a
+                >
+              </div>
+              <p class="form-msg" id="settingsMsg" role="status"></p>
+            </form>
+          </div>
+        </details>
+      </div>
+
+      <noscript>
+        <p class="empty-note" style="padding: 2rem 0">
+          提笔页需要启用 JavaScript 才能使用。
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="foot-rule"></div>
+      <p class="foot-motto" data-site-motto>纸短情长 · 见字如面</p>
+      <p class="foot-meta">
+        © <span data-year>2026</span> <span data-author>素笺主人</span> ·
+        文字版权归作者所有
+      </p>
+      <p class="foot-links">
+        <a href="index.html">回到卷首</a>
+        <span class="foot-dot" aria-hidden="true">·</span>
+        <a href="admin.html">书房 · 提笔</a>
+      </p>
+    </footer>
+
+    <div class="modal" id="confirmModal" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirmTitle"
+        aria-describedby="confirmText"
+      >
+        <h2 class="modal-title" id="confirmTitle">确认</h2>
+        <p class="modal-text" id="confirmText"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="confirmCancel">
+            取消
+          </button>
+          <button class="btn btn-primary" type="button" id="confirmOk">
+            确定
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/markdown.js"></script>
+    <script src="assets/js/github.js"></script>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>

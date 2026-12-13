@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>文章 · 素笺</title>
+    <meta
+      name="description"
+      content="素笺，一册素雅宋韵的个人文集。纸短情长，见字如面。"
+    />
+    <meta name="theme-color" content="#f6f0e3" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("suyun.theme");
+          if (!t) {
+            t =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="post">
+    <div class="progress" id="progress" hidden aria-hidden="true"></div>
+
+    <header class="masthead">
+      <a class="masthead-id" href="index.html" aria-label="回到卷首">
+        <span class="seal" data-site-seal aria-hidden="true">素笺</span>
+        <span class="masthead-text">
+          <span class="site-title" data-site-name>素笺</span>
+          <span class="site-tagline" data-site-tagline
+            >一纸清欢 · 半窗明月</span
+          >
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="站点导航">
+        <a class="nav-link" href="index.html">卷首</a>
+        <a class="nav-link" href="admin.html">提笔</a>
+        <button class="theme-toggle" type="button" aria-label="切换夜间阅读">
+          夜
+        </button>
+      </nav>
+    </header>
+    <div class="rule-double" role="presentation"></div>
+
+    <main class="article">
+      <a class="back-link" href="index.html">← 返回卷首</a>
+
+      <div id="articleLoading" class="article-missing">
+        <div class="missing-seal" aria-hidden="true">卷</div>
+        <p class="missing-note">展卷中…</p>
+      </div>
+
+      <article id="articleView" hidden>
+        <header class="article-head">
+          <p class="article-kicker" id="postKicker">文章</p>
+          <h1 class="article-title" id="postTitle"></h1>
+          <p class="article-meta" id="postMeta"></p>
+        </header>
+
+        <div class="article-rule" role="presentation"></div>
+
+        <div class="article-body" id="postBody"></div>
+
+        <div class="article-end"><span class="end-seal">終</span></div>
+
+        <nav class="article-nav" id="postNav" aria-label="文章导航"></nav>
+      </article>
+
+      <div id="articleMissing" class="article-missing" hidden>
+        <div class="missing-seal" aria-hidden="true">寻</div>
+        <p class="missing-title" id="missingTitle">文章不见踪影</p>
+        <p class="missing-note" id="missingNote">它可能已被移走或改名。</p>
+        <p class="missing-actions">
+          <a class="btn btn-small" href="index.html">回到卷首</a>
+          <button class="btn btn-small" id="retryBtn" type="button" hidden>
+            再试一次
+          </button>
+        </p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="foot-rule"></div>
+      <p class="foot-motto" data-site-motto>纸短情长 · 见字如面</p>
+      <p class="foot-meta">
+        © <span data-year>2026</span> <span data-author>素笺主人</span> ·
+        文字版权归作者所有
+      </p>
+      <p class="foot-links">
+        <a href="index.html">回到卷首</a>
+        <span class="foot-dot" aria-hidden="true">·</span>
+        <a href="admin.html">书房 · 提笔</a>
+      </p>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/markdown.js"></script>
+    <script src="assets/js/post.js"></script>
+  </body>
+</html>

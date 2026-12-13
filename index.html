@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>素笺 · 一纸清欢</title>
+    <meta
+      name="description"
+      content="素笺，一册素雅宋韵的个人文集。纸短情长，见字如面。"
+    />
+    <meta name="theme-color" content="#f6f0e3" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("suyun.theme");
+          if (!t) {
+            t =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="home">
+    <header class="masthead">
+      <a class="masthead-id" href="index.html" aria-label="回到卷首">
+        <span class="seal" data-site-seal aria-hidden="true">素笺</span>
+        <span class="masthead-text">
+          <span class="site-title" data-site-name>素笺</span>
+          <span class="site-tagline" data-site-tagline
+            >一纸清欢 · 半窗明月</span
+          >
+        </span>
+      </a>
+      <nav class="masthead-nav" aria-label="站点导航">
+        <a class="nav-link" href="index.html" aria-current="page">卷首</a>
+        <a class="nav-link" href="admin.html">提笔</a>
+        <button class="theme-toggle" type="button" aria-label="切换夜间阅读">
+          夜
+        </button>
+      </nav>
+    </header>
+    <div class="rule-double" role="presentation"></div>
+
+    <main class="wrap">
+      <section class="home-intro">
+        <p class="eyebrow"><span class="eyebrow-mark"></span>卷首语</p>
+        <h1 class="home-title">文章</h1>
+        <p class="home-note" data-site-note>
+          闲来写字，随缘成篇。这里收着一些读书、行旅与日常的零散笔墨，纸短情长，见字如面。
+        </p>
+      </section>
+
+      <div class="tagbar" id="tagbar" hidden aria-label="按标签筛选"></div>
+
+      <section class="post-list" id="postList" aria-live="polite">
+        <p class="list-note">展卷中…</p>
+      </section>
+
+      <section class="empty" id="emptyState" hidden>
+        <div class="empty-seal" aria-hidden="true">空</div>
+        <p class="empty-title">卷中尚空</p>
+        <p class="empty-note">待一笔墨落下，便有文章可读。</p>
+      </section>
+
+      <noscript>
+        <p class="empty-note" style="padding: 2rem 0">
+          本站文章需要启用 JavaScript 才能展卷。
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="foot-rule"></div>
+      <p class="foot-motto" data-site-motto>纸短情长 · 见字如面</p>
+      <p class="foot-meta">
+        © <span data-year>2026</span> <span data-author>素笺主人</span> ·
+        文字版权归作者所有
+      </p>
+      <p class="foot-links">
+        <a href="admin.html">书房 · 提笔</a>
+        <span class="foot-dot" aria-hidden="true">·</span>
+        <a href="index.html">回到卷首</a>
+      </p>
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/home.js"></script>
+  </body>
+</html>
