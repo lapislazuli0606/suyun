@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:37:46.168Z",
+  "updatedAt": "2026-12-13T16:38:26.354Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -410,6 +410,20 @@
       "chars": 3713
     },
     {
+      "slug": "zhang-mo-rou-zhi-lian",
+      "title": "【张万】肉之恋",
+      "summary": "万历低着头，觉出一种酸胀的快感来。",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:38:22.987Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 4293,
+      "minutes": 11
+    },
+    {
       "slug": "zhang-mo-yuan-xiao",
       "title": "【张万】元宵",
       "summary": "于是他临走前又将那两锭白银与女尸随手丢弃在草丛里。",
@@ -420,8 +434,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2062,
-      "minutes": 5
+      "minutes": 5,
+      "chars": 2062
     },
     {
       "slug": "jing-shen-zhang-mo",
@@ -507,20 +521,6 @@
       ],
       "minutes": 6,
       "chars": 2550
-    },
-    {
-      "slug": "zhang-mo-rou-zhi-lian",
-      "title": "【张万】肉之恋",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 11,
-      "chars": 4270
     }
   ]
 }
