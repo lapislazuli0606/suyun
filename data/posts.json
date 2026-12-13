@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:17:56.929Z",
+  "updatedAt": "2026-12-13T16:18:58.766Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -44,6 +44,20 @@
       "chars": 3666
     },
     {
+      "slug": "liang-xuan-guan-liu-quan",
+      "title": "【亮玄/关刘/权备/权策】雾中刀",
+      "summary": "世人又该如何知晓建安十三年秋是一个多雨的季节呢？",
+      "date": "2026-11-15",
+      "updated": "2026-12-13T16:18:56.038Z",
+      "tags": [],
+      "dynasty": "three-kingdoms",
+      "dynasties": [
+        "three-kingdoms"
+      ],
+      "chars": 3945,
+      "minutes": 10
+    },
+    {
       "slug": "guang-xuan-ji-mo-chun",
       "title": "【光宣】寂寞春秋",
       "summary": "他这时又忆起先皇临终的嘱托，那实在是一个诅咒。",
@@ -54,22 +68,8 @@
       "dynasties": [
         "han"
       ],
-      "chars": 2711,
-      "minutes": 7
-    },
-    {
-      "slug": "liang-xuan-guan-liu-quan",
-      "title": "【亮玄/关刘/权备/权策】雾中刀",
-      "summary": "",
-      "date": "2026-11-15",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "three-kingdoms",
-      "dynasties": [
-        "three-kingdoms"
-      ],
-      "minutes": 10,
-      "chars": 3880
+      "minutes": 7,
+      "chars": 2711
     },
     {
       "slug": "su-shen-ye-chang-meng",
