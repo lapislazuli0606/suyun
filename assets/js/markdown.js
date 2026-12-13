@@ -222,11 +222,35 @@
       }
 
       var para = [];
+      var hardBreak = false;
       while (i < lines.length && lines[i].trim() && !isBlockStart(lines[i])) {
-        para.push(lines[i].trim());
+        if (/ {2}$/.test(lines[i])) hardBreak = true;
+        para.push(lines[i].replace(/\s+$/, ""));
         i++;
       }
-      out.push("<p>" + renderInline(joinLines(para)) + "</p>");
+      if (hardBreak) {
+        out.push(
+          "<p>" +
+            para
+              .map(function (line) {
+                return renderInline(line.trim());
+              })
+              .join("<br>") +
+            "</p>"
+        );
+      } else {
+        out.push(
+          "<p>" +
+            renderInline(
+              joinLines(
+                para.map(function (line) {
+                  return line.trim();
+                })
+              )
+            ) +
+            "</p>"
+        );
+      }
     }
 
     return out;
