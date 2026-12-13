@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:33:17.398Z",
+  "updatedAt": "2026-12-13T16:34:21.199Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "liang-bang-tong-dao",
+      "title": "【良邦】铜刀",
+      "summary": "我第一次见到那匹马的时候，年纪尚轻，刚刚因为刺杀秦始皇的事情逃到下邳。",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T16:34:18.345Z",
+      "tags": [],
+      "dynasty": "han",
+      "dynasties": [
+        "han"
+      ],
+      "chars": 2600,
+      "minutes": 7
+    },
+    {
       "slug": "li-gou-gui-jian",
       "title": "【蠡勾】归剑",
       "summary": "我再不说话，只是到现在才想明白父亲为什么说只有我最适合。",
@@ -238,8 +252,8 @@
       "dynasties": [
         "pre-qin"
       ],
-      "chars": 2317,
-      "minutes": 6
+      "minutes": 6,
+      "chars": 2317
     },
     {
       "slug": "li-gou-yu-qi",
@@ -268,20 +282,6 @@
       ],
       "minutes": 10,
       "chars": 4078
-    },
-    {
-      "slug": "liang-bang-tong-dao",
-      "title": "【良邦】铜刀",
-      "summary": "",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "han",
-      "dynasties": [
-        "han"
-      ],
-      "minutes": 6,
-      "chars": 2549
     },
     {
       "slug": "zhao-zong-zhao-xian-xie",
