@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:24:22.044Z",
+  "updatedAt": "2026-12-13T16:24:59.335Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -126,22 +126,22 @@
         "han",
         "three-kingdoms"
       ],
-      "chars": 3023,
-      "minutes": 8
+      "minutes": 8,
+      "chars": 3023
     },
     {
       "slug": "zhang-mo-cai-feng",
       "title": "【张万】裁缝",
-      "summary": "",
+      "summary": "他当然知道张居正必须大权在握的理由，因为他也如这般不能安心睡去。",
       "date": "2024-11-13",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:24:55.158Z",
       "tags": [],
       "dynasty": "ming",
       "dynasties": [
         "ming"
       ],
-      "minutes": 9,
-      "chars": 3573
+      "chars": 3647,
+      "minutes": 9
     },
     {
       "slug": "zhang-mo-chen-feng-lu",
