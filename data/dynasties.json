@@ -1,21 +1,29 @@
 {
-  "updatedAt": "2026-12-13T04:00:00.000Z",
+  "updatedAt": "2026-12-13T15:24:13.450Z",
   "dynasties": [
-    { "id": "pre-qin", "name": "先秦" },
-    { "id": "qin", "name": "秦" },
-    { "id": "han", "name": "汉" },
-    { "id": "three-kingdoms", "name": "三国" },
-    { "id": "jin", "name": "晋" },
-    { "id": "northern-southern", "name": "南北朝" },
-    { "id": "sui", "name": "隋" },
-    { "id": "tang", "name": "唐" },
-    { "id": "five-dynasties", "name": "五代十国" },
-    { "id": "song", "name": "宋" },
-    { "id": "liao", "name": "辽" },
-    { "id": "western-xia", "name": "西夏" },
-    { "id": "jurchen-jin", "name": "金" },
-    { "id": "yuan", "name": "元" },
-    { "id": "ming", "name": "明" },
-    { "id": "qing", "name": "清" }
+    {
+      "id": "pre-qin",
+      "name": "先秦"
+    },
+    {
+      "id": "han",
+      "name": "汉"
+    },
+    {
+      "id": "three-kingdoms",
+      "name": "三国"
+    },
+    {
+      "id": "tang",
+      "name": "唐"
+    },
+    {
+      "id": "song",
+      "name": "宋"
+    },
+    {
+      "id": "ming",
+      "name": "明"
+    }
   ]
 }
