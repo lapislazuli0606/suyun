@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:43:17.851Z",
+  "updatedAt": "2026-12-13T16:43:52.437Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -364,8 +364,8 @@
       "dynasties": [
         "tang"
       ],
-      "chars": 3494,
-      "minutes": 9
+      "minutes": 9,
+      "chars": 3494
     },
     {
       "slug": "wu-zi-xu-xgou-jian-wu-zi",
@@ -408,6 +408,20 @@
       ],
       "minutes": 9,
       "chars": 3713
+    },
+    {
+      "slug": "zhang-jia-zhang-long",
+      "title": "【张嘉/张隆/张万】蚂蚁",
+      "summary": "天子既不是男人，也不是女人，而是一团迷雾，不，血雾。",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:43:49.857Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 2745,
+      "minutes": 7
     },
     {
       "slug": "zhang-jia-zhang-mo-gong",
@@ -507,20 +521,6 @@
       ],
       "minutes": 11,
       "chars": 4319
-    },
-    {
-      "slug": "zhang-jia-zhang-long",
-      "title": "【张嘉/张隆/张万】蚂蚁",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 7,
-      "chars": 2724
     }
   ]
 }
