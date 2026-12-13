@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:51:11.518Z",
+  "updatedAt": "2026-12-13T17:14:11.201Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "quan-ce-huai-bi",
+      "title": "【权策】怀璧",
+      "summary": "他注定要发疯，便也注定了要死。",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T17:14:07.508Z",
+      "tags": [],
+      "dynasty": "three-kingdoms",
+      "dynasties": [
+        "three-kingdoms"
+      ],
+      "chars": 3390,
+      "minutes": 8
+    },
+    {
       "slug": "zhang-mo-2008nian-you-yu",
       "title": "【张万】2008年忧郁",
       "summary": "而这把杀人利器却还如从前见过的那般，带着浓郁的古典气息，好似要剖开四百年的迷雾，回到它该去的地方。",
@@ -238,8 +252,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 1317,
-      "minutes": 3
+      "minutes": 3,
+      "chars": 1317
     },
     {
       "slug": "xin-bang-huo-shao",
@@ -268,20 +282,6 @@
       ],
       "minutes": 15,
       "chars": 6064
-    },
-    {
-      "slug": "quan-ce-huai-bi",
-      "title": "【权策】怀璧",
-      "summary": "他注定要发疯，便也注定了要死。",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:36:11.081Z",
-      "tags": [],
-      "dynasty": "three-kingdoms",
-      "dynasties": [
-        "three-kingdoms"
-      ],
-      "minutes": 8,
-      "chars": 3390
     },
     {
       "slug": "zhao-zong-zhao-xian-xie",
