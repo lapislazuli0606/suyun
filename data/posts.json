@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:34:21.199Z",
+  "updatedAt": "2026-12-13T16:35:18.104Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -228,6 +228,20 @@
       "chars": 2264
     },
     {
+      "slug": "zhao-zong-zhao-xian-xie",
+      "title": "【照熜照】献血",
+      "summary": "大小姐，你也太老土了，我有个自己的宗教。",
+      "date": "2024-09-21",
+      "updated": "2026-12-13T16:35:15.812Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 1691,
+      "minutes": 4
+    },
+    {
       "slug": "liang-bang-tong-dao",
       "title": "【良邦】铜刀",
       "summary": "我第一次见到那匹马的时候，年纪尚轻，刚刚因为刺杀秦始皇的事情逃到下邳。",
@@ -238,8 +252,8 @@
       "dynasties": [
         "han"
       ],
-      "chars": 2600,
-      "minutes": 7
+      "minutes": 7,
+      "chars": 2600
     },
     {
       "slug": "li-gou-gui-jian",
@@ -282,20 +296,6 @@
       ],
       "minutes": 10,
       "chars": 4078
-    },
-    {
-      "slug": "zhao-zong-zhao-xian-xie",
-      "title": "【照熜照】献血",
-      "summary": "",
-      "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 4,
-      "chars": 1635
     },
     {
       "slug": "quan-ce-huai-bi",
