@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:30:17.226Z",
+  "updatedAt": "2026-12-13T16:30:58.731Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -210,22 +210,22 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2222,
-      "minutes": 6
+      "minutes": 6,
+      "chars": 2222
     },
     {
       "slug": "zhang-mo-ai-dao-ri",
       "title": "【张万】哀悼日",
-      "summary": "",
+      "summary": "一个不会后悔的人，哪会有恩怨情仇呢？",
       "date": "2024-09-26",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:30:55.643Z",
       "tags": [],
       "dynasty": "ming",
       "dynasties": [
         "ming"
       ],
-      "minutes": 6,
-      "chars": 2211
+      "chars": 2264,
+      "minutes": 6
     },
     {
       "slug": "li-gou-chi-niao",
