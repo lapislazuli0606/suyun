@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:40:53.513Z",
+  "updatedAt": "2026-12-13T16:41:26.906Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -410,6 +410,20 @@
       "chars": 3713
     },
     {
+      "slug": "zhang-jia-zhang-mo-gong",
+      "title": "【张嘉/张万/拱坖】雕花",
+      "summary": "所谓小龙，便是蛇了。",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:41:24.321Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 2877,
+      "minutes": 7
+    },
+    {
       "slug": "zhang-mo-tiao-tiao",
       "title": "【张万】迢迢",
       "summary": "张居正放弃沟通了。",
@@ -420,8 +434,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2569,
-      "minutes": 6
+      "minutes": 6,
+      "chars": 2569
     },
     {
       "slug": "zhang-mo-rou-zhi-lian",
@@ -507,20 +521,6 @@
       ],
       "minutes": 7,
       "chars": 2724
-    },
-    {
-      "slug": "zhang-jia-zhang-mo-gong",
-      "title": "【张嘉/张万/拱坖】雕花",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming"
-      ],
-      "minutes": 7,
-      "chars": 2838
     }
   ]
 }
