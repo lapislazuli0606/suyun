@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:41:26.906Z",
+  "updatedAt": "2026-12-13T16:43:17.851Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -356,16 +356,16 @@
     {
       "slug": "wan-ping-ji-fo-guang",
       "title": "【婉平基】佛光",
-      "summary": "",
+      "summary": "你真傻，女人为了活下去，是可以不择手段的。",
       "date": "2024-08-26",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:43:15.295Z",
       "tags": [],
       "dynasty": "tang",
       "dynasties": [
         "tang"
       ],
-      "minutes": 8,
-      "chars": 3378
+      "chars": 3494,
+      "minutes": 9
     },
     {
       "slug": "wu-zi-xu-xgou-jian-wu-zi",
@@ -420,8 +420,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2877,
-      "minutes": 7
+      "minutes": 7,
+      "chars": 2877
     },
     {
       "slug": "zhang-mo-tiao-tiao",
