@@ -77,6 +77,68 @@
 
         <div class="article-end"><span class="end-seal">終</span></div>
 
+        <section class="comments" id="commentsSection" hidden aria-label="留言与喜欢">
+          <div class="comments-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark"></span>读后</p>
+              <h2 class="comments-title">留言</h2>
+            </div>
+            <button
+              class="like-btn"
+              id="likeBtn"
+              type="button"
+              aria-pressed="false"
+              aria-label="喜欢这篇文章"
+            >
+              <span class="like-heart" id="likeHeart" aria-hidden="true">♡</span>
+              <span class="like-label" id="likeLabel">喜欢</span>
+              <span class="like-count" id="likeCount">0</span>
+            </button>
+          </div>
+
+          <form class="comment-form" id="commentForm">
+            <label class="field comment-name-field">
+              <span>昵称</span>
+              <input
+                id="commentName"
+                maxlength="20"
+                autocomplete="nickname"
+                placeholder="怎么称呼你"
+                required
+              />
+            </label>
+            <label class="field">
+              <span>留言</span>
+              <textarea
+                id="commentBody"
+                maxlength="1000"
+                rows="3"
+                placeholder="读完之后，想说什么……"
+                required
+              ></textarea>
+            </label>
+            <input
+              class="comment-hp"
+              id="commentWebsite"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+            <div class="comment-actions">
+              <button class="btn btn-primary" type="submit" id="commentSubmit">
+                留下这句
+              </button>
+              <span class="comment-msg" id="commentMsg" role="status"></span>
+            </div>
+          </form>
+
+          <ol class="comment-list" id="commentList"></ol>
+          <p class="comments-status" id="commentsStatus" role="status">
+            展卷中…
+          </p>
+        </section>
+
         <nav class="article-nav" id="postNav" aria-label="文章导航"></nav>
       </article>
 
@@ -111,5 +173,6 @@
     <script src="assets/js/site.js"></script>
     <script src="assets/js/markdown.js"></script>
     <script src="assets/js/post.js"></script>
+    <script src="assets/js/comments.js"></script>
   </body>
 </html>

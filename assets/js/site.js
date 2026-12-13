@@ -13,6 +13,9 @@
     motto: "情知木石无云补",
     dataPath: "data/posts.json",
     postsPath: "posts/",
+    dynastiesPath: "data/dynasties.json",
+    commentsApi: "",
+    dynasties: [],
     repo: { owner: "", name: "", branch: "main", dir: "" },
   };
 
@@ -228,6 +231,7 @@
       tags: Array.isArray(post.tags)
         ? post.tags.filter(Boolean).map(String)
         : [],
+      dynasty: post.dynasty ? String(post.dynasty) : "",
       minutes: Number(post.minutes) > 0 ? Number(post.minutes) : 0,
       chars: Number(post.chars) > 0 ? Number(post.chars) : 0,
     };
@@ -261,6 +265,51 @@
         console.warn("文章目录读取失败：", err);
         return [];
       });
+  }
+
+  function normalizeDynasties(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var out = [];
+    list.forEach(function (item) {
+      if (!item) return;
+      var id = item.id ? String(item.id).trim() : "";
+      var name = item.name ? String(item.name).trim() : "";
+      if (!id || !name || seen[id]) return;
+      seen[id] = true;
+      out.push({ id: id, name: name });
+    });
+    return out;
+  }
+
+  function getDynasties() {
+    var url =
+      cfg.dynastiesPath +
+      (cfg.dynastiesPath.indexOf("?") >= 0 ? "&" : "?") +
+      "t=" +
+      Date.now();
+    return fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var list = data && Array.isArray(data.dynasties) ? data.dynasties : null;
+        if (list === null) return normalizeDynasties(cfg.dynasties);
+        return normalizeDynasties(list);
+      })
+      .catch(function (err) {
+        console.warn("朝代目录读取失败：", err);
+        return normalizeDynasties(cfg.dynasties);
+      });
+  }
+
+  function dynastyName(id, dynasties) {
+    if (!id) return "";
+    for (var i = 0; i < dynasties.length; i++) {
+      if (dynasties[i].id === id) return dynasties[i].name;
+    }
+    return "";
   }
 
   function postUrl(slug) {
@@ -368,6 +417,9 @@
     json: storeJson,
   };
   window.Suyun.getPosts = getPosts;
+  window.Suyun.getDynasties = getDynasties;
+  window.Suyun.normalizeDynasties = normalizeDynasties;
+  window.Suyun.dynastyName = dynastyName;
   window.Suyun.sortPosts = sortPosts;
   window.Suyun.normalizePost = normalizePost;
   window.Suyun.postUrl = postUrl;

@@ -11,11 +11,17 @@
 
   var STORE_KEY = "suyun.gh";
   var DRAFT_KEY = "suyun.draft";
+  var COMMENTS_KEY = "suyun.commentsKey";
   var MAX_IMAGE = 10 * 1024 * 1024;
 
   var api = null;
   var conn = null;
   var posts = [];
+  var dynasties = [];
+  var dynastyOriginal = [];
+  var dynastyDraft = [];
+  var dynastySha = null;
+  var dynastyDirty = false;
   var editingSlug = null;
   var busy = false;
   var dirty = false;
@@ -181,6 +187,14 @@
       : "尚无文章";
   }
 
+  function dynastyNameById(id) {
+    if (!id) return "";
+    for (var i = 0; i < dynasties.length; i++) {
+      if (dynasties[i].id === id) return dynasties[i].name;
+    }
+    return "";
+  }
+
   function renderAdminList() {
     var list = el("adminList");
     if (!posts.length) {
@@ -192,6 +206,8 @@
     list.innerHTML = posts
       .map(function (post) {
         var meta = [];
+        var dynasty = dynastyNameById(post.dynasty);
+        if (dynasty) meta.push(dynasty);
         if (post.date) meta.push(Suyun.formatDateShort(post.date));
         if (post.tags.length) meta.push(post.tags.join(" / "));
         if (post.minutes) meta.push("约 " + post.minutes + " 分钟");
@@ -228,12 +244,275 @@
       var result = await api.getJson(Suyun.cfg.dataPath);
       posts = normalizeList(result.data);
       renderAdminList();
+      renderDynastyAdmin();
       return posts;
     } catch (err) {
       var message = friendlyError(err);
       Suyun.toast("目录读取失败：" + message);
       msg(message, true);
       return null;
+    }
+  }
+
+  /* ---------- 朝代分区 ---------- */
+
+  function defaultDynasties() {
+    return Suyun.normalizeDynasties(Suyun.cfg.dynasties || []);
+  }
+
+  function cloneDynasties(list) {
+    return list.map(function (item) {
+      return { id: item.id, name: item.name };
+    });
+  }
+
+  function countPostsForDynasty(id) {
+    var count = 0;
+    posts.forEach(function (post) {
+      if (post.dynasty === id) count += 1;
+    });
+    return count;
+  }
+
+  function updateDynastyStatus() {
+    var status = el("dynastyStatus");
+    if (status) {
+      status.textContent =
+        dynastyDraft.length + " 个分区" + (dynastyDirty ? " · 未保存" : "");
+    }
+    var save = el("saveDynastyBtn");
+    if (save) save.disabled = !dynastyDirty;
+  }
+
+  function populateDynastySelect(selected) {
+    var select = el("dynastyInput");
+    if (!select) return;
+    var value = selected === undefined ? select.value : selected;
+    var exists = false;
+    var options = ['<option value="">未分卷</option>'];
+    dynastyDraft.forEach(function (item) {
+      if (item.id === value) exists = true;
+      options.push(
+        '<option value="' +
+          Suyun.escapeAttr(item.id) +
+          '">' +
+          Suyun.escapeHtml(item.name || "未命名") +
+          "</option>"
+      );
+    });
+    select.innerHTML = options.join("");
+    select.value = exists ? value : "";
+  }
+
+  function renderDynastyAdmin() {
+    var list = el("dynastyAdminList");
+    if (!list) return;
+    if (!dynastyDraft.length) {
+      list.innerHTML =
+        '<li class="admin-empty">还没有朝代分区。添加一个后，文章就能按朝代归档。</li>';
+      updateDynastyStatus();
+      return;
+    }
+    list.innerHTML = dynastyDraft
+      .map(function (item, index) {
+        var count = countPostsForDynasty(item.id);
+        return (
+          '<li class="dynasty-admin-row">' +
+          '<input data-dynasty-name="' +
+          index +
+          '" value="' +
+          Suyun.escapeAttr(item.name) +
+          '" maxlength="12" aria-label="朝代名称" />' +
+          '<span class="dynasty-admin-count">' +
+          count +
+          " 篇</span>" +
+          '<button class="dynasty-icon-btn" type="button" data-dynasty-up="' +
+          index +
+          '" aria-label="上移" ' +
+          (index === 0 ? "disabled" : "") +
+          ">↑</button>" +
+          '<button class="dynasty-icon-btn" type="button" data-dynasty-down="' +
+          index +
+          '" aria-label="下移" ' +
+          (index === dynastyDraft.length - 1 ? "disabled" : "") +
+          ">↓</button>" +
+          '<button class="dynasty-icon-btn is-danger" type="button" data-dynasty-delete="' +
+          index +
+          '" aria-label="删除 ' +
+          Suyun.escapeAttr(item.name) +
+          '">删</button>' +
+          "</li>"
+        );
+      })
+      .join("");
+    updateDynastyStatus();
+  }
+
+  async function refreshDynasties() {
+    if (!api) return;
+    try {
+      var result = await api.getJson(Suyun.cfg.dynastiesPath);
+      var list =
+        result.data && Array.isArray(result.data.dynasties)
+          ? result.data.dynasties
+          : null;
+      dynasties =
+        list === null
+          ? defaultDynasties()
+          : Suyun.normalizeDynasties(list);
+      dynastyOriginal = cloneDynasties(dynasties);
+      dynastyDraft = cloneDynasties(dynasties);
+      dynastySha = result.sha;
+      dynastyDirty = false;
+      renderDynastyAdmin();
+      populateDynastySelect();
+      renderAdminList();
+    } catch (err) {
+      var message = friendlyError(err);
+      el("dynastyMsg").textContent = "朝代分区读取失败：" + message;
+    }
+  }
+
+  function markDynastyDirty() {
+    dynastyDirty = true;
+    updateDynastyStatus();
+    el("dynastyMsg").textContent = "";
+  }
+
+  function addDynasty() {
+    if (busy) return;
+    var input = el("newDynastyInput");
+    var name = str(input.value);
+    if (!name) {
+      el("dynastyMsg").textContent = "请先写一个朝代名。";
+      input.focus();
+      return;
+    }
+    var duplicate = dynastyDraft.some(function (item) {
+      return item.name === name;
+    });
+    if (duplicate) {
+      el("dynastyMsg").textContent = "「" + name + "」已经存在了。";
+      return;
+    }
+    dynastyDraft.push({
+      id: "d-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 5),
+      name: name,
+    });
+    input.value = "";
+    markDynastyDirty();
+    renderDynastyAdmin();
+    populateDynastySelect();
+    var rows = el("dynastyAdminList").querySelectorAll("[data-dynasty-name]");
+    if (rows.length) rows[rows.length - 1].focus();
+  }
+
+  function moveDynasty(index, delta) {
+    if (busy) return;
+    var target = index + delta;
+    if (target < 0 || target >= dynastyDraft.length) return;
+    var item = dynastyDraft[index];
+    dynastyDraft[index] = dynastyDraft[target];
+    dynastyDraft[target] = item;
+    markDynastyDirty();
+    renderDynastyAdmin();
+    populateDynastySelect();
+  }
+
+  async function deleteDynasty(index) {
+    if (busy) return;
+    var item = dynastyDraft[index];
+    if (!item) return;
+    var used = countPostsForDynasty(item.id);
+    var ok = await confirmDialog({
+      title: "删除这个朝代分区？",
+      text: used
+        ? "「" +
+          item.name +
+          "」下还有 " +
+          used +
+          " 篇文章，删除后它们会归入「未分卷」，文章本身不会删除。"
+        : "删除「" + item.name + "」这个分区？文章不受影响。",
+      okText: "删除",
+      danger: true,
+    });
+    if (!ok) return;
+    dynastyDraft.splice(index, 1);
+    markDynastyDirty();
+    renderDynastyAdmin();
+    populateDynastySelect();
+  }
+
+  async function saveDynasties() {
+    if (busy) return;
+    var names = {};
+    for (var i = 0; i < dynastyDraft.length; i++) {
+      var name = str(dynastyDraft[i].name);
+      if (!name) {
+        el("dynastyMsg").textContent = "第 " + (i + 1) + " 个分区还没有名字。";
+        return;
+      }
+      if (names[name]) {
+        el("dynastyMsg").textContent = "「" + name + "」重复了，请改一个名字。";
+        return;
+      }
+      names[name] = true;
+      dynastyDraft[i].name = name;
+    }
+
+    var draftIds = {};
+    dynastyDraft.forEach(function (item) {
+      draftIds[item.id] = true;
+    });
+    var removed = dynastyOriginal.filter(function (item) {
+      return !draftIds[item.id];
+    });
+    var removedCount = posts.filter(function (post) {
+      return removed.some(function (item) {
+        return item.id === post.dynasty;
+      });
+    }).length;
+    if (removedCount > 0) {
+      var ok = await confirmDialog({
+        title: "有文章会归入未分卷",
+        text:
+          "被删除的分区下还有 " +
+          removedCount +
+          " 篇文章，保存后它们会显示在「未分卷」里。文章不会丢失。",
+        okText: "继续保存",
+      });
+      if (!ok) return;
+    }
+
+    setBusy(true, "正在保存朝代分区…");
+    el("dynastyMsg").textContent = "";
+    try {
+      var fresh = await api.getJson(Suyun.cfg.dynastiesPath);
+      var payload =
+        JSON.stringify(
+          { updatedAt: new Date().toISOString(), dynasties: dynastyDraft },
+          null,
+          2
+        ) + "\n";
+      await api.putFile(Suyun.cfg.dynastiesPath, payload, {
+        sha: fresh.sha,
+        message: "调整朝代分区",
+      });
+      dynasties = cloneDynasties(dynastyDraft);
+      dynastyOriginal = cloneDynasties(dynastyDraft);
+      dynastyDirty = false;
+      renderDynastyAdmin();
+      populateDynastySelect();
+      renderAdminList();
+      Suyun.toast("朝代分区已保存");
+      el("dynastyMsg").textContent = "已保存。";
+    } catch (err) {
+      var message = friendlyError(err);
+      el("dynastyMsg").textContent = "保存失败：" + message;
+      Suyun.toast("保存分区失败：" + message);
+    } finally {
+      setBusy(false);
+      updateDynastyStatus();
     }
   }
 
@@ -252,6 +531,9 @@
       "tagsInput",
       "contentInput",
       "previewToggle",
+      "dynastyInput",
+      "newDynastyInput",
+      "addDynastyBtn",
     ].forEach(function (id) {
       var node = el(id);
       if (node) node.disabled = flag;
@@ -337,6 +619,7 @@
     el("titleInput").value = "";
     el("summaryInput").value = "";
     el("tagsInput").value = "";
+    populateDynastySelect("");
     el("contentInput").value = "";
     el("previewPane").innerHTML = "";
     updateCounts();
@@ -397,6 +680,7 @@
       title: title,
       summary: el("summaryInput").value,
       tags: el("tagsInput").value,
+      dynasty: el("dynastyInput").value,
       content: content,
       slug: editingSlug,
       savedAt: new Date().toISOString(),
@@ -433,6 +717,7 @@
     el("titleInput").value = draft.title || "";
     el("summaryInput").value = draft.summary || "";
     el("tagsInput").value = draft.tags || "";
+    populateDynastySelect(draft.dynasty || "");
     el("contentInput").value = draft.content || "";
     editingSlug = draft.slug || null;
     if (editingSlug) {
@@ -567,6 +852,7 @@
     var content = el("contentInput").value.trim();
     var summary = str(el("summaryInput").value);
     var tags = parseTags(el("tagsInput").value);
+    var dynasty = el("dynastyInput").value || "";
 
     if (!title) {
       msg("请先写下题名。", true);
@@ -576,6 +862,10 @@
     if (!content) {
       msg("正文还空着，写点什么再发布。", true);
       el("contentInput").focus();
+      return;
+    }
+    if (dynasty && !dynastyNameById(dynasty)) {
+      msg("这个朝代还没有保存，请先在「朝代分区」里点「保存分区」。", true);
       return;
     }
 
@@ -596,6 +886,7 @@
         date: current && current.date ? current.date : Suyun.todayISO(),
         updated: new Date().toISOString(),
         tags: tags,
+        dynasty: dynasty,
         chars: plain.length,
         minutes: Math.max(1, Math.round(plain.length / 400)),
       };
@@ -679,6 +970,7 @@
       el("titleInput").value = meta.title;
       el("summaryInput").value = meta.summary || "";
       el("tagsInput").value = meta.tags.join(", ");
+      populateDynastySelect(meta.dynasty || "");
       el("contentInput").value = text.replace(/\n+$/, "");
       setPublishMode("edit", meta);
       dirty = false;
@@ -781,6 +1073,7 @@
       fillSettings();
       setStatus("ok", "已连接 · " + repo.full_name + " · " + saved.branch);
       checkDraft();
+      await refreshDynasties();
       await refreshPosts();
       Suyun.toast("书房已开，可以落笔了");
       return true;
@@ -876,6 +1169,7 @@
       setStatus("ok", "已连接 · " + repo.full_name + " · " + options.branch);
       el("settingsMsg").textContent = "已保存并验证通过。";
       Suyun.toast("连接设置已保存");
+      await refreshDynasties();
       await refreshPosts();
     } catch (err) {
       el("settingsMsg").textContent = friendlyError(err);
@@ -897,9 +1191,63 @@
     conn = null;
     api = null;
     posts = [];
+    dynasties = [];
+    dynastyOriginal = [];
+    dynastyDraft = [];
+    dynastyDirty = false;
     el("adminList").innerHTML = "";
+    el("dynastyAdminList").innerHTML = "";
     showLock("已断开连接。");
     Suyun.toast("已断开连接");
+  }
+
+  /* ---------- 留言管理密钥 ---------- */
+
+  function commentsApiReady() {
+    return Boolean(String(Suyun.cfg.commentsApi || "").trim());
+  }
+
+  function updateCommentsKeyStatus() {
+    var status = el("commentsKeyStatus");
+    if (!status) return;
+    var hasKey = Boolean(Suyun.store.get(COMMENTS_KEY, ""));
+    status.textContent =
+      (hasKey ? "已设置" : "未设置") +
+      (commentsApiReady() ? "" : " · 留言接口未配置");
+  }
+
+  function initCommentsKey() {
+    updateCommentsKeyStatus();
+    el("commentsKeyInput").value = "";
+    el("commentsKeyMsg").textContent = "";
+  }
+
+  function onCommentsKey(event) {
+    event.preventDefault();
+    var value = str(el("commentsKeyInput").value);
+    if (!value) {
+      el("commentsKeyMsg").textContent = "请填写 Worker 的 ADMIN_SECRET。";
+      return;
+    }
+    Suyun.store.set(COMMENTS_KEY, value);
+    el("commentsKeyInput").value = "";
+    el("commentsKeyMsg").textContent = "已保存在本机，打开文章页即可删除留言。";
+    updateCommentsKeyStatus();
+    Suyun.toast("留言管理密钥已保存");
+  }
+
+  async function clearCommentsKey() {
+    var ok = await confirmDialog({
+      title: "清除留言管理密钥？",
+      text: "清除后，文章页不再显示留言的「删」按钮；Cloudflare 上的数据不受影响。",
+      okText: "清除",
+      danger: true,
+    });
+    if (!ok) return;
+    Suyun.store.remove(COMMENTS_KEY);
+    el("commentsKeyMsg").textContent = "已清除。";
+    updateCommentsKeyStatus();
+    Suyun.toast("留言管理密钥已清除");
   }
 
   /* ---------- 事件绑定 ---------- */
@@ -907,6 +1255,8 @@
   function bind() {
     el("connectForm").addEventListener("submit", onConnect);
     el("settingsForm").addEventListener("submit", onSettings);
+    el("commentsKeyForm").addEventListener("submit", onCommentsKey);
+    el("clearCommentsKey").addEventListener("click", clearCommentsKey);
     el("editorForm").addEventListener("submit", publish);
 
     el("previewToggle").addEventListener("click", function () {
@@ -953,6 +1303,7 @@
         if (busy) return;
         setBusy(true, "正在刷新目录…");
         try {
+          await refreshDynasties();
           var result = await refreshPosts();
           if (result) msg("目录已刷新。");
         } finally {
@@ -987,6 +1338,41 @@
       var del = target.closest("[data-delete]");
       if (del) {
         removePost(del.getAttribute("data-delete"));
+      }
+    });
+
+    el("addDynastyBtn").addEventListener("click", addDynasty);
+    el("saveDynastyBtn").addEventListener("click", saveDynasties);
+    el("newDynastyInput").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addDynasty();
+      }
+    });
+    el("dynastyAdminList").addEventListener("input", function (event) {
+      var input = event.target.closest("[data-dynasty-name]");
+      if (!input) return;
+      var index = Number(input.getAttribute("data-dynasty-name"));
+      if (!dynastyDraft[index]) return;
+      dynastyDraft[index].name = input.value;
+      markDynastyDirty();
+    });
+    el("dynastyAdminList").addEventListener("click", function (event) {
+      var target = event.target;
+      if (!target || target.nodeType !== 1) return;
+      var up = target.closest("[data-dynasty-up]");
+      if (up) {
+        moveDynasty(Number(up.getAttribute("data-dynasty-up")), -1);
+        return;
+      }
+      var down = target.closest("[data-dynasty-down]");
+      if (down) {
+        moveDynasty(Number(down.getAttribute("data-dynasty-down")), 1);
+        return;
+      }
+      var del = target.closest("[data-dynasty-delete]");
+      if (del) {
+        deleteDynasty(Number(del.getAttribute("data-dynasty-delete")));
       }
     });
 
@@ -1046,6 +1432,8 @@
   async function init() {
     bind();
     Suyun.setPageTitle("提笔");
+    populateDynastySelect("");
+    initCommentsKey();
     updateCounts();
     updatePostCount();
 

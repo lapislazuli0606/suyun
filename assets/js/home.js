@@ -1,12 +1,12 @@
 /* ============================================================
-   春水 · 卷首
-   读取 data/posts.json，排出文集目录
+   春水集 · 卷首
+   按朝代分区排目录；朝代可在提笔台随时增删改
    ============================================================ */
 (function () {
   "use strict";
 
   var Suyun = window.Suyun;
-  var state = { posts: [], tag: "" };
+  var state = { posts: [], dynasties: [], current: "" };
 
   function el(id) {
     return document.getElementById(id);
@@ -43,13 +43,11 @@
   }
 
   function itemHtml(post, index) {
-    var href = Suyun.postUrl(post.slug);
-    var style = "--i:" + Math.min(index, 10);
     return (
       '<a class="post-item" href="' +
-      Suyun.escapeAttr(href) +
-      '" style="' +
-      style +
+      Suyun.escapeAttr(Suyun.postUrl(post.slug)) +
+      '" style="--i:' +
+      Math.min(index, 10) +
       '">' +
       '<span class="post-no" aria-hidden="true">' +
       Suyun.escapeHtml(Suyun.cnOrdinal(index + 1)) +
@@ -71,106 +69,206 @@
     );
   }
 
-  function visiblePosts() {
-    if (!state.tag) return state.posts;
-    return state.posts.filter(function (post) {
-      return post.tags.indexOf(state.tag) >= 0;
-    });
+  function validDynasty(id) {
+    if (!id) return "";
+    for (var i = 0; i < state.dynasties.length; i++) {
+      if (state.dynasties[i].id === id) return id;
+    }
+    return "";
   }
 
-  function renderList() {
-    var list = el("postList");
+  function countsByDynasty() {
+    var counts = { __all: state.posts.length, __none: 0 };
+    state.dynasties.forEach(function (item) {
+      counts[item.id] = 0;
+    });
+    state.posts.forEach(function (post) {
+      var id = validDynasty(post.dynasty);
+      if (id) counts[id] += 1;
+      else counts.__none += 1;
+    });
+    return counts;
+  }
+
+  function renderIndex() {
+    var box = el("dynastyIndex");
+    var wrap = box.parentElement;
+    if (!state.posts.length) {
+      wrap.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    wrap.hidden = false;
+
+    var counts = countsByDynasty();
+    var countHtml = function (n) {
+      return n > 0 ? '<span class="dynasty-count">' + n + "</span>" : "";
+    };
+    var chips = [
+      '<button type="button" class="dynasty-chip" data-dynasty="" aria-pressed="' +
+        (state.current === "" ? "true" : "false") +
+        '">全部' +
+        countHtml(counts.__all) +
+        "</button>",
+    ];
+
+    state.dynasties.forEach(function (item) {
+      chips.push(
+        '<button type="button" class="dynasty-chip" data-dynasty="' +
+          Suyun.escapeAttr(item.id) +
+          '" aria-pressed="' +
+          (state.current === item.id ? "true" : "false") +
+          '">' +
+          Suyun.escapeHtml(item.name) +
+          countHtml(counts[item.id]) +
+          "</button>"
+      );
+    });
+
+    if (counts.__none > 0 || state.current === "__none") {
+      chips.push(
+        '<button type="button" class="dynasty-chip" data-dynasty="__none" aria-pressed="' +
+          (state.current === "__none" ? "true" : "false") +
+          '">未分卷<span class="dynasty-count">' +
+          counts.__none +
+          "</span></button>"
+      );
+    }
+
+    box.innerHTML = chips.join("");
+  }
+
+  function groups() {
+    var map = {};
+    var out = state.dynasties.map(function (item) {
+      var group = { id: item.id, name: item.name, posts: [] };
+      map[item.id] = group;
+      return group;
+    });
+    var none = { id: "__none", name: "未分卷", posts: [] };
+    state.posts.forEach(function (post) {
+      var id = validDynasty(post.dynasty);
+      var group = id ? map[id] : none;
+      group.posts.push(post);
+    });
+    if (none.posts.length) out.push(none);
+    return out;
+  }
+
+  function groupHtml(group) {
+    var anchor = group.id === "__none" ? "dynasty-uncategorized" : "dynasty-" + group.id;
+    var items = group.posts
+      .map(function (post, index) {
+        return itemHtml(post, index);
+      })
+      .join("");
+    return (
+      '<section class="dynasty-group" id="' +
+      Suyun.escapeAttr(anchor) +
+      '">' +
+      '<header class="dynasty-group-head">' +
+      '<h2 class="dynasty-group-title">' +
+      Suyun.escapeHtml(group.name) +
+      "</h2>" +
+      '<span class="dynasty-group-count">' +
+      group.posts.length +
+      " 篇</span>" +
+      "</header>" +
+      '<div class="post-list">' +
+      items +
+      "</div></section>"
+    );
+  }
+
+  function renderSections() {
+    var box = el("postSections");
     var empty = el("emptyState");
-    var posts = visiblePosts();
 
     if (!state.posts.length) {
-      list.innerHTML = "";
-      list.hidden = true;
+      box.innerHTML = "";
+      box.hidden = true;
       empty.hidden = false;
       return;
     }
 
     empty.hidden = true;
-    list.hidden = false;
+    box.hidden = false;
 
-    if (!posts.length) {
-      list.innerHTML =
-        '<p class="list-note">此标签下尚无文章。<button type="button" class="link-button" data-clear-tag>看全部</button></p>';
+    var all = groups();
+    var selected =
+      state.current === ""
+        ? all.filter(function (group) {
+            return group.posts.length > 0;
+          })
+        : all.filter(function (group) {
+            return group.id === state.current;
+          });
+
+    if (!selected.length || !selected[0].posts.length) {
+      box.innerHTML =
+        '<p class="list-note">此朝尚无文章。<button type="button" class="link-button" data-clear-dynasty>看全部</button></p>';
       return;
     }
 
-    list.innerHTML = posts
-      .map(function (post, index) {
-        return itemHtml(post, index);
-      })
-      .join("");
-  }
-
-  function renderTags() {
-    var bar = el("tagbar");
-    var tags = [];
-    state.posts.forEach(function (post) {
-      post.tags.forEach(function (tag) {
-        if (tags.indexOf(tag) < 0) tags.push(tag);
-      });
-    });
-
-    if (!tags.length) {
-      bar.hidden = true;
-      bar.innerHTML = "";
-      return;
+    if (state.current === "") {
+      box.innerHTML = selected.map(groupHtml).join("");
+    } else {
+      box.innerHTML = groupHtml(selected[0]);
     }
-
-    bar.hidden = false;
-    bar.innerHTML =
-      '<button type="button" class="tag-filter" data-tag="" aria-pressed="' +
-      (state.tag === "" ? "true" : "false") +
-      '">全部</button>' +
-      tags
-        .map(function (tag) {
-          return (
-            '<button type="button" class="tag-filter" data-tag="' +
-            Suyun.escapeAttr(tag) +
-            '" aria-pressed="' +
-            (state.tag === tag ? "true" : "false") +
-            '">' +
-            Suyun.escapeHtml(tag) +
-            "</button>"
-          );
-        })
-        .join("");
   }
 
-  function setTag(tag) {
-    state.tag = tag;
-    var buttons = document.querySelectorAll(".tag-filter");
-    Array.prototype.forEach.call(buttons, function (button) {
-      var value = button.getAttribute("data-tag") || "";
-      button.setAttribute("aria-pressed", value === tag ? "true" : "false");
-    });
-    renderList();
-    var top = el("tagbar");
-    if (top && window.scrollY > top.offsetTop) {
-      window.scrollTo({ top: top.offsetTop - 16, behavior: "smooth" });
+  function syncUrl() {
+    var url = new URL(window.location.href);
+    if (state.current) url.searchParams.set("d", state.current);
+    else url.searchParams.delete("d");
+    window.history.replaceState(
+      null,
+      "",
+      url.pathname + (url.search || "") + url.hash
+    );
+  }
+
+  function setFilter(value, shouldScroll) {
+    state.current = value;
+    syncUrl();
+    renderIndex();
+    renderSections();
+    if (shouldScroll) {
+      var top = el("dynastyIndex").parentElement.offsetTop - 18;
+      if (window.scrollY > top) {
+        window.scrollTo({ top: top, behavior: "smooth" });
+      }
     }
   }
 
   function init() {
+    var initial = "";
+    try {
+      initial = new URLSearchParams(window.location.search).get("d") || "";
+    } catch (e) {
+      initial = "";
+    }
+
     document.addEventListener("click", function (event) {
-      var tagBtn = event.target.closest("[data-tag]");
-      if (tagBtn) {
-        setTag(tagBtn.getAttribute("data-tag") || "");
+      var chip = event.target.closest("[data-dynasty]");
+      if (chip) {
+        setFilter(chip.getAttribute("data-dynasty") || "", true);
         return;
       }
-      if (event.target.closest("[data-clear-tag]")) {
-        setTag("");
+      if (event.target.closest("[data-clear-dynasty]")) {
+        setFilter("", true);
       }
     });
 
-    Suyun.getPosts().then(function (posts) {
-      state.posts = posts;
-      renderTags();
-      renderList();
+    Promise.all([Suyun.getPosts(), Suyun.getDynasties()]).then(function (data) {
+      state.posts = data[0];
+      state.dynasties = data[1];
+      if (initial === "__none") state.current = "__none";
+      else if (initial && validDynasty(initial)) state.current = initial;
+      else state.current = "";
+      renderIndex();
+      renderSections();
+      syncUrl();
     });
   }
 

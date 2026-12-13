@@ -134,8 +134,17 @@
     update();
   }
 
-  function renderHead(meta, minutes) {
-    el("postKicker").textContent = meta.tags[0] || "文章";
+  function renderHead(meta, minutes, dynasty) {
+    if (dynasty) {
+      el("postKicker").innerHTML =
+        '<a href="index.html?d=' +
+        encodeURIComponent(meta.dynasty) +
+        '">' +
+        Suyun.escapeHtml(dynasty) +
+        "</a>";
+    } else {
+      el("postKicker").textContent = meta.tags[0] || "文章";
+    }
     el("postTitle").textContent = meta.title;
     el("postMeta").innerHTML = metaHtml(meta, minutes);
 
@@ -165,7 +174,9 @@
       return;
     }
 
-    Suyun.getPosts().then(function (posts) {
+    Promise.all([Suyun.getPosts(), Suyun.getDynasties()]).then(function (data) {
+      var posts = data[0];
+      var dynasties = data[1];
       state.posts = posts;
       var meta = null;
       for (var i = 0; i < posts.length; i++) {
@@ -187,7 +198,8 @@
       state.meta = meta;
 
       var minutes = meta.minutes || 1;
-      renderHead(meta, minutes);
+      var dynasty = Suyun.dynastyName(meta.dynasty, dynasties);
+      renderHead(meta, minutes, dynasty);
 
       loadBody(meta)
         .then(function (markdown) {
@@ -201,6 +213,11 @@
           el("articleView").hidden = false;
           renderNav();
           initProgress();
+          document.dispatchEvent(
+            new CustomEvent("suyun:article-ready", {
+              detail: { slug: meta.slug, title: meta.title },
+            })
+          );
         })
         .catch(function (err) {
           console.warn("正文读取失败：", err);

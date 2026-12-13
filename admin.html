@@ -165,16 +165,21 @@
               />
             </label>
 
+            <label class="field">
+              <span>摘要 <small>留空则自动摘取</small></span>
+              <input
+                id="summaryInput"
+                name="summary"
+                maxlength="200"
+                autocomplete="off"
+                placeholder="一两句，写在目录里"
+              />
+            </label>
+
             <div class="field-row">
               <label class="field">
-                <span>摘要 <small>留空则自动摘取</small></span>
-                <input
-                  id="summaryInput"
-                  name="summary"
-                  maxlength="200"
-                  autocomplete="off"
-                  placeholder="一两句，写在目录里"
-                />
+                <span>朝代</span>
+                <select id="dynastyInput" name="dynasty"></select>
               </label>
               <label class="field">
                 <span>标签 <small>用逗号分隔</small></span>
@@ -182,7 +187,7 @@
                   id="tagsInput"
                   name="tags"
                   autocomplete="off"
-                  placeholder="随笔, 读书"
+                  placeholder="同人, 正剧"
                 />
               </label>
             </div>
@@ -237,6 +242,67 @@
             accept="image/png,image/jpeg,image/webp,image/gif"
             hidden
           />
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">朝代分区</h2>
+            <p class="editor-mode" id="dynastyStatus"></p>
+          </div>
+          <p class="panel-note">
+            这里可以随时增加、改名、删除、调整顺序。改名不会改变文章归属；
+            删除一个朝代后，它下面的文章会归入「未分卷」，文章本身不会丢。
+          </p>
+          <ul class="dynasty-admin-list" id="dynastyAdminList"></ul>
+          <div class="dynasty-add-row">
+            <input
+              id="newDynastyInput"
+              maxlength="12"
+              autocomplete="off"
+              placeholder="新增朝代，如：西夏"
+            />
+            <button class="btn btn-small" type="button" id="addDynastyBtn">
+              添加
+            </button>
+            <button
+              class="btn btn-small btn-primary"
+              type="button"
+              id="saveDynastyBtn"
+            >
+              保存分区
+            </button>
+          </div>
+          <p class="form-msg" id="dynastyMsg" role="status"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title">留言管理</h2>
+            <p class="editor-mode" id="commentsKeyStatus"></p>
+          </div>
+          <p class="panel-note">
+            把 Cloudflare Worker 的 <strong>ADMIN_SECRET</strong> 保存在本机。
+            保存后，打开任意文章，留言旁边会出现「删」按钮；密钥只存在这个浏览器里。
+          </p>
+          <form class="form" id="commentsKeyForm">
+            <label class="field">
+              <span>留言管理密钥</span>
+              <input
+                id="commentsKeyInput"
+                type="password"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Cloudflare Worker 的 ADMIN_SECRET"
+              />
+            </label>
+            <div class="form-actions">
+              <button class="btn" type="submit">保存密钥</button>
+              <button class="btn btn-ghost" type="button" id="clearCommentsKey">
+                清除
+              </button>
+            </div>
+            <p class="form-msg" id="commentsKeyMsg" role="status"></p>
+          </form>
         </section>
 
         <section class="panel">

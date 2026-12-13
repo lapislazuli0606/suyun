@@ -29,6 +29,7 @@
 ├── post.html               文章阅读页
 ├── admin.html              提笔台（发布文章）
 ├── data/posts.json         文章目录（由提笔台自动维护）
+├── data/dynasties.json     朝代分区（可在提笔台增删改）
 ├── posts/                  每篇文章的 Markdown 正文
 │   └── kaijuan.md          示例文章，可删
 ├── assets/
@@ -38,6 +39,7 @@
 │   ├── js/markdown.js      Markdown 排印
 │   ├── js/home.js          卷首目录
 │   ├── js/post.js          文章阅读
+│   ├── js/comments.js      文章留言与喜欢
 │   ├── js/github.js        GitHub Contents API 封装
 │   ├── js/admin.js         提笔台逻辑
 │   ├── favicon.svg         站点图标（印章）
@@ -158,7 +160,7 @@ repo: {
 
 ## 六、怎么发文
 
-1. 进 `admin.html`，写题名、摘要（可留空，会自动摘取）、标签（逗号分隔）。
+1. 进 `admin.html`，写题名、摘要（可留空，会自动摘取），选朝代，填标签（逗号分隔）。
 2. 正文用 Markdown：
 
    ```markdown
@@ -188,6 +190,30 @@ repo: {
 - **快捷键**：`Ctrl / Cmd + Enter` 发布，`Ctrl / Cmd + S` 存草稿。
 - **示例文章**：`posts/kaijuan.md` 与目录里的 `kaijuan` 是示例，读过之后点「删」即可；也可手动到 GitHub 删除后编辑 `data/posts.json`。
 
+### 朝代分区
+
+提笔台的「朝代分区」可以随时：
+
+- **增加**：输入朝代名，点「添加」，再点「保存分区」。
+- **改名**：直接改后面的名字，保存即可；文章会自动跟着新名字显示。
+- **调顺序**：用 ↑ ↓ 调整；卷首的快捷目录会按这个顺序排。
+- **删除**：该朝文章会归入「未分卷」，文章本身不会丢。
+
+默认的十六朝是：先秦、秦、汉、三国、晋、南北朝、隋、唐、五代十国、宋、辽、西夏、金、元、明、清。
+这些默认值写在 `data/dynasties.json` 和 `assets/js/config.js`，在网页里改过之后，以 `data/dynasties.json` 为准。
+
+### 读者留言与喜欢
+
+留言和喜欢用一个小后端：**Cloudflare Worker + D1**，不需要读者注册。  
+后端代码和部署步骤在项目外层的 `comments-worker/` 目录（不在站点压缩包里）。
+
+1. 按 `comments-worker/README.md` 建 D1 数据库、部署 Worker。
+2. 把 Worker 地址填进 `assets/js/config.js` 的 `commentsApi`。
+3. 把 Worker 的 `ADMIN_SECRET` 填进提笔台的「留言管理」，保存。
+4. 打开任意文章，留言旁边就会出现「删」按钮；密钥只存在你的浏览器里。
+
+`commentsApi` 留空时，文章页不会显示留言区，阅读不受影响。
+
 ### 手动发文（不想用网页时）
 
 1. 在 `posts/` 新建 `slug.md`，写入正文。
@@ -199,12 +225,15 @@ repo: {
      "title": "题名",
      "summary": "摘要",
      "date": "2026-12-13",
-     "updated": "2026-12-13T04:00:00.000Z",
-     "tags": ["随笔"],
-     "chars": 800,
+      "updated": "2026-12-13T04:00:00.000Z",
+      "tags": ["随笔"],
+      "dynasty": "tang",
+      "chars": 800,
      "minutes": 2
    }
    ```
+
+   > `dynasty` 填 `data/dynasties.json` 里的 `id`（例如 `tang`）；留空就归入「未分卷」。
 
 3. 提交，等 Pages 更新。
 
