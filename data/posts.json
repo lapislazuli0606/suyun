@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:28:47.584Z",
+  "updatedAt": "2026-12-13T16:29:29.750Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -172,6 +172,20 @@
       "chars": 2529
     },
     {
+      "slug": "wen-shen-xing-chun",
+      "title": "【温神】醒春",
+      "summary": "司马光收到赵顼发来的短信时，差点因为手抖丧失一万大洋。",
+      "date": "2024-10-23",
+      "updated": "2026-12-13T16:29:27.467Z",
+      "tags": [],
+      "dynasty": "song",
+      "dynasties": [
+        "song"
+      ],
+      "chars": 2253,
+      "minutes": 6
+    },
+    {
       "slug": "zhen-qi-chou-dao-duan",
       "title": "【祯启】抽刀断水",
       "summary": "其实那时的他还对此心存侥幸。",
@@ -182,22 +196,8 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 3519,
-      "minutes": 9
-    },
-    {
-      "slug": "wen-shen-xing-chun",
-      "title": "【温神】醒春",
-      "summary": "",
-      "date": "2024-10-23",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "song",
-      "dynasties": [
-        "song"
-      ],
-      "minutes": 6,
-      "chars": 2214
+      "minutes": 9,
+      "chars": 3519
     },
     {
       "slug": "zhang-mo-mei-xue",
