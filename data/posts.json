@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:20:36.962Z",
+  "updatedAt": "2026-12-13T16:22:08.075Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -82,22 +82,22 @@
       "dynasties": [
         "song"
       ],
-      "chars": 1583,
-      "minutes": 4
+      "minutes": 4,
+      "chars": 1583
     },
     {
       "slug": "guang-xuan-guang-zhao",
       "title": "【光宣/光昭】螳螂记",
-      "summary": "",
+      "summary": "因为刘病已委实是一个没有爱的女人。",
       "date": "2026-10-19",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:22:04.569Z",
       "tags": [],
       "dynasty": "han",
       "dynasties": [
         "han"
       ],
-      "minutes": 10,
-      "chars": 4154
+      "chars": 4298,
+      "minutes": 11
     },
     {
       "slug": "zhang-mo-jing-shen-yue",
