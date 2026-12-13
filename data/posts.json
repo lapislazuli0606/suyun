@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:30:58.731Z",
+  "updatedAt": "2026-12-13T16:31:52.935Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -224,22 +224,22 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2264,
-      "minutes": 6
+      "minutes": 6,
+      "chars": 2264
     },
     {
       "slug": "li-gou-chi-niao",
       "title": "【蠡勾】离鸟",
-      "summary": "",
+      "summary": "如此，我便更要离开。",
       "date": "2024-09-21",
-      "updated": "2026-12-13T16:04:33Z",
+      "updated": "2026-12-13T16:31:50.215Z",
       "tags": [],
       "dynasty": "pre-qin",
       "dynasties": [
         "pre-qin"
       ],
-      "minutes": 10,
-      "chars": 4036
+      "chars": 4078,
+      "minutes": 10
     },
     {
       "slug": "li-gou-yu-qi",
