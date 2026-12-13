@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:47:14.888Z",
+  "updatedAt": "2026-12-13T16:47:56.858Z",
   "posts": [
     {
       "slug": "ji-feng-zheng-feng-ji",
@@ -392,8 +392,8 @@
       "dynasties": [
         "song"
       ],
-      "chars": 5652,
-      "minutes": 14
+      "minutes": 14,
+      "chars": 5652
     },
     {
       "slug": "zhang-mo-zhang-shen",
@@ -408,6 +408,21 @@
       ],
       "minutes": 9,
       "chars": 3713
+    },
+    {
+      "slug": "jing-shen-zhang-mo",
+      "title": "【荆神/张万】2024年洪积事件",
+      "summary": "“官家是个好皇帝，可惜我竟不是股肱之臣。”",
+      "date": "2024-05-29",
+      "updated": "2026-12-13T16:47:54.244Z",
+      "tags": [],
+      "dynasty": "song",
+      "dynasties": [
+        "song",
+        "ming"
+      ],
+      "chars": 3407,
+      "minutes": 9
     },
     {
       "slug": "zhen-qi-zhang-mo-mo-dao",
@@ -506,21 +521,6 @@
       ],
       "minutes": 5,
       "chars": 2062
-    },
-    {
-      "slug": "jing-shen-zhang-mo",
-      "title": "【荆神/张万】2024年洪积事件",
-      "summary": "",
-      "date": "2024-05-29",
-      "updated": "2026-12-13T16:04:33Z",
-      "tags": [],
-      "dynasty": "ming",
-      "dynasties": [
-        "ming",
-        "song"
-      ],
-      "minutes": 8,
-      "chars": 3400
     }
   ]
 }
