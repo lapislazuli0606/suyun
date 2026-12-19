@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-19T07:30:38Z",
+  "updatedAt": "2026-12-19T07:36:07.752Z",
   "posts": [
     {
       "slug": "zhang-mo-hun-zhong-hun",
       "title": "【张万】魂中魂",
-      "summary": "",
+      "summary": "他多年未剪的长发像女人般重重叠叠，披散着的时候宛如水鬼回魂。",
       "date": "2026-12-19",
-      "updated": "2026-12-19T07:30:38Z",
+      "updated": "2026-12-19T07:36:04.066Z",
       "tags": [],
       "dynasty": "ming",
       "dynasties": [
         "ming"
       ],
-      "chars": 2903,
+      "chars": 2967,
       "minutes": 7
     },
     {
@@ -26,8 +26,8 @@
       "dynasties": [
         "tang"
       ],
-      "chars": 5244,
-      "minutes": 13
+      "minutes": 13,
+      "chars": 5244
     },
     {
       "slug": "xun-bei-nu-xie",
