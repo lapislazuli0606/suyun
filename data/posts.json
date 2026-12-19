@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-15T17:51:47.981Z",
+  "updatedAt": "2026-12-19T07:30:38Z",
   "posts": [
+    {
+      "slug": "zhang-mo-hun-zhong-hun",
+      "title": "【张万】魂中魂",
+      "summary": "",
+      "date": "2026-12-19",
+      "updated": "2026-12-19T07:30:38Z",
+      "tags": [],
+      "dynasty": "ming",
+      "dynasties": [
+        "ming"
+      ],
+      "chars": 2903,
+      "minutes": 7
+    },
     {
       "slug": "ji-feng-zheng-feng-ji",
       "title": "【忌凤/征凤/忌治】怨血",
