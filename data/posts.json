@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:36:07.752Z",
+  "updatedAt": "2026-12-20T18:51:12.971Z",
   "posts": [
     {
       "slug": "zhang-mo-hun-zhong-hun",
@@ -12,22 +12,22 @@
       "dynasties": [
         "ming"
       ],
-      "chars": 2967,
-      "minutes": 7
+      "minutes": 7,
+      "chars": 2967
     },
     {
       "slug": "ji-feng-zheng-feng-ji",
       "title": "【忌凤/征凤/忌治】怨血",
       "summary": "像他这种自有记忆以来就在杀人的孩子，生死之类的，早已如洞中石火。",
       "date": "2026-12-04",
-      "updated": "2026-12-15T17:51:44.308Z",
+      "updated": "2026-12-20T18:51:10.239Z",
       "tags": [],
       "dynasty": "tang",
       "dynasties": [
         "tang"
       ],
-      "minutes": 13,
-      "chars": 5244
+      "chars": 5244,
+      "minutes": 13
     },
     {
       "slug": "xun-bei-nu-xie",
