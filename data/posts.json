@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-24T12:42:51.981Z",
+  "updatedAt": "2026-12-26T18:49:43.728Z",
   "posts": [
+    {
+      "slug": "yu-xiu-feng-xiu-yan-xiu-hui-hun",
+      "title": "【禹秀/冯秀/弇秀】回魂",
+      "summary": "",
+      "date": "2026-12-26",
+      "updated": "2026-12-26T18:49:43.728Z",
+      "tags": [],
+      "dynasty": "han",
+      "dynasties": [
+        "han"
+      ],
+      "chars": 4246,
+      "minutes": 11
+    },
     {
       "slug": "cheng-min-ji-feng-chu-yue",
       "title": "【成民/忌凤】初月",
